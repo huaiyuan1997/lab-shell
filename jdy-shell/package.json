@@ -1,0 +1,13 @@
+{
+  "name": "jdy-shell",
+  "version": "1.0.0",
+  "description": "金蝶AI星辰 - 轻量演示版",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

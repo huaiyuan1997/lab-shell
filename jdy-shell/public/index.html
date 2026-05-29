@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1366">
+<title>金蝶AI星辰</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif}
+body{background:#f0f2f5;height:100vh;overflow:hidden;color:#333}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#4a7cf7!important;box-shadow:0 0 0 2px rgba(74,124,247,.15)}
+
+/* === 登录页 === */
+.login-page{display:none;height:100vh;background:linear-gradient(135deg,#1a56db,#0d9488)}
+.login-page.show{display:flex}
+.login-box{width:420px;margin:auto;background:#fff;border-radius:8px;padding:40px 36px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.login-box .logo{text-align:center;margin-bottom:8px}
+.login-box .logo span{font-size:32px;font-weight:700;color:#1a56db}
+.login-box .logo p{color:#666;font-size:13px;margin-top:4px}
+.login-box input{width:100%;height:42px;border:1px solid #d9d9d9;border-radius:6px;padding:0 14px;margin-bottom:14px;font-size:14px;transition:.2s}
+.login-box .login-btn{width:100%;height:42px;background:#1a56db;color:#fff;border:none;border-radius:6px;font-size:15px;cursor:pointer;transition:.2s}
+.login-box .login-btn:hover{background:#1648c0}
+.login-error{color:#e74c3c;text-align:center;font-size:13px;min-height:22px;line-height:22px}
+.login-box .footer{text-align:center;margin-top:20px;color:#999;font-size:12px}
+
+/* === 主界面 === */
+.app-page{display:none;height:100vh;flex-direction:column}
+.app-page.show{display:flex}
+.top-bar{height:52px;background:#fff;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 20px;flex-shrink:0}
+.top-bar .logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:#1a56db;min-width:160px}
+.top-bar .logo small{font-weight:400;font-size:12px;color:#999}
+.top-bar .nav{display:flex;gap:4px;margin-left:30px}
+.top-bar .nav-item{padding:6px 14px;border-radius:4px;cursor:pointer;font-size:13px;color:#555;transition:.15s}
+.top-bar .nav-item:hover{background:#f0f2ff;color:#1a56db}
+.top-bar .nav-item.active{color:#1a56db;font-weight:600}
+.top-bar .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}
+.top-bar .right .user-info{display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 10px;border-radius:4px}
+.top-bar .right .user-info:hover{background:#f5f5f5}
+.top-bar .right .avatar{width:28px;height:28px;border-radius:50%;background:#1a56db;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.top-bar .right .logout-btn{cursor:pointer;color:#999;padding:4px 10px}
+.top-bar .right .logout-btn:hover{color:#e74c3c}
+
+.body{display:flex;flex:1;overflow:hidden}
+.sidebar{width:56px;background:#1e293b;display:flex;flex-direction:column;align-items:center;padding-top:8px;flex-shrink:0;overflow:hidden;transition:.2s}
+.sidebar:hover{width:180px}
+.sidebar .side-item{width:100%;padding:10px 16px;cursor:pointer;color:rgba(255,255,255,.7);font-size:13px;display:flex;align-items:center;gap:10px;white-space:nowrap;transition:.15s;border-left:3px solid transparent}
+.sidebar .side-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar .side-item.active{background:rgba(74,124,247,.2);color:#7c9cf7;border-left-color:#4a7cf7}
+.sidebar .side-item .icon{font-size:20px;width:24px;text-align:center;flex-shrink:0}
+
+.content{flex:1;overflow-y:auto;padding:16px 20px;background:#f0f2f5}
+.content-inner{max-width:1400px;margin:0 auto}
+
+/* === 顶部 alert === */
+.alert-bar{background:#fffbe6;border:1px solid #ffe58f;border-radius:6px;padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:8px;font-size:13px;color:#ad6f00}
+.alert-bar .close{margin-left:auto;cursor:pointer;color:#ad6f00}
+
+/* === 页面 === */
+.page{display:none}
+.page.active{display:block}
+
+/* 卡片 */
+.card{background:#fff;border-radius:8px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card-title{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.stat-item{background:#fff;border-radius:8px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.stat-item .num{font-size:28px;font-weight:700;color:#1a56db}
+.stat-item .label{font-size:13px;color:#888;margin-top:4px}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#fafafa;padding:10px 12px;text-align:left;font-weight:600;color:#555;border-bottom:1px solid #f0f0f0}
+td{padding:10px 12px;border-bottom:1px solid #f5f5f5;color:#444}
+tr:hover td{background:#f8f9ff}
+
+/* 按钮 */
+.btn{padding:6px 16px;border:none;border-radius:4px;cursor:pointer;font-size:13px;transition:.15s;display:inline-flex;align-items:center;gap:4px}
+.btn-primary{background:#1a56db;color:#fff}
+.btn-primary:hover{background:#1648c0}
+.btn-success{background:#0d9488;color:#fff}
+.btn-success:hover{background:#0b7d72}
+.btn-danger{background:#e74c3c;color:#fff}
+.btn-danger:hover{background:#c0392b}
+.btn-outline{background:#fff;border:1px solid #d9d9d9;color:#555}
+.btn-outline:hover{border-color:#4a7cf7;color:#4a7cf7}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-group{display:flex;gap:6px}
+.badge{padding:2px 8px;border-radius:4px;font-size:12px;background:#f0f0f0;color:#666}
+.badge-blue{background:#e8f0fe;color:#1a56db}
+.badge-green{background:#e8f5e9;color:#0d9488}
+.badge-orange{background:#fff3e0;color:#e67e22}
+
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;color:#555;margin-bottom:4px;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 12px;border:1px solid #d9d9d9;border-radius:4px;font-size:13px;transition:.15s}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:1000;justify-content:center;align-items:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:8px;width:560px;max-width:90vw;max-height:80vh;overflow-y:auto;padding:24px 28px;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+.modal-box h3{font-size:16px;margin-bottom:16px;color:#1a1a1a}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #eee}
+
+/* 初始化向导 */
+.wizard-progress{display:flex;gap:0;margin-bottom:20px;background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wizard-step{flex:1;text-align:center;position:relative}
+.wizard-step .step-num{width:32px;height:32px;border-radius:50%;background:#e8e8e8;color:#999;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-bottom:6px}
+.wizard-step.done .step-num{background:#0d9488;color:#fff}
+.wizard-step.active .step-num{background:#1a56db;color:#fff}
+.wizard-step .step-label{font-size:13px;color:#666}
+.wizard-step.done .step-label,.wizard-step.active .step-label{color:#333;font-weight:600}
+.wizard-step .step-sub{font-size:12px;color:#999;margin-top:2px}
+.wizard-step::after{content:'';position:absolute;top:16px;right:-50%;width:100%;height:2px;background:#e8e8e8;z-index:0}
+.wizard-step:last-child::after{display:none}
+.wizard-step.done::after{background:#0d9488}
+
+/* 搜索 */
+.search-bar{display:flex;gap:10px;margin-bottom:14px}
+.search-bar input{flex:1;padding:8px 12px;border:1px solid #d9d9d9;border-radius:4px;font-size:13px}
+
+.empty-state{text-align:center;padding:30px;color:#bbb;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- 登录页 -->
+<div class="login-page show" id="loginPage">
+  <div class="login-box">
+    <div class="logo"><span>🌟</span><p>金蝶AI星辰 · 企业管理云</p></div>
+    <div class="login-error" id="loginError"></div>
+    <input type="text" id="loginUser" placeholder="手机号/账号" value="15606029268">
+    <input type="password" id="loginPass" placeholder="密码" value="jd123456">
+    <button class="login-btn" onclick="doLogin()">登 录</button>
+    <div class="footer">粤B2-20060528 | 深圳市金蝶精斗云网络科技有限公司</div>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div class="app-page" id="appPage">
+  <div class="top-bar">
+    <div class="logo">🌟 金蝶AI星辰 <small>演示版</small></div>
+    <div class="nav">
+      <span class="nav-item active">首页</span>
+      <span class="nav-item">金蝶云社区</span>
+      <span class="nav-item">智能服务</span>
+    </div>
+    <div class="right">
+      <span>AI助手</span>
+      <span class="user-info">
+        <span class="avatar" id="userAvatar">管</span>
+        <span id="userName">管理员</span>
+      </span>
+      <span class="logout-btn" onclick="logout()">退出</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- 左侧菜单 -->
+    <div class="sidebar" id="sidebar">
+      <div class="side-item active" data-page="home" onclick="switchPage('home',this)"><span class="icon">🏠</span><span>首页</span></div>
+      <div class="side-item" data-page="finance" onclick="switchPage('finance',this)"><span class="icon">📒</span><span>账务处理</span></div>
+      <div class="side-item" data-page="report" onclick="switchPage('report',this)"><span class="icon">📊</span><span>财务报表</span></div>
+      <div class="side-item" data-page="cashier" onclick="switchPage('cashier',this)"><span class="icon">💰</span><span>出纳管理</span></div>
+      <div class="side-item" data-page="asset" onclick="switchPage('asset',this)"><span class="icon">🏭</span><span>资产管理</span></div>
+      <div class="side-item" data-page="salary" onclick="switchPage('salary',this)"><span class="icon">👔</span><span>工资管理</span></div>
+      <div class="side-item" data-page="basic" onclick="switchPage('basic',this)"><span class="icon">📁</span><span>基础资料</span></div>
+      <div class="side-item" data-page="setting" onclick="switchPage('setting',this)"><span class="icon">⚙️</span><span>系统设置</span></div>
+    </div>
+
+    <div class="content">
+      <div class="content-inner">
+
+        <!-- ====== 首页 ====== -->
+        <div class="page active" id="pageHome">
+          <div class="alert-bar">🔔 亲，您的产品将于 2026-06-12 23:59 到期，剩余 13 天。<span class="close" onclick="this.parentElement.style.display='none'">✕</span></div>
+          <div class="stats">
+            <div class="stat-item"><div class="num" id="statGoods">3</div><div class="label">商品数</div></div>
+            <div class="stat-item"><div class="num" id="statCustomers">2</div><div class="label">客户数</div></div>
+            <div class="stat-item"><div class="num" id="statSuppliers">1</div><div class="label">供应商</div></div>
+            <div class="stat-item"><div class="num" id="statVouchers">2</div><div class="label">凭证数</div></div>
+          </div>
+
+          <!-- 初始化向导 -->
+          <div class="wizard-progress">
+            <div class="wizard-step done">
+              <div class="step-num">1</div>
+              <div class="step-label">完善企业信息</div>
+              <div class="step-sub">25%</div>
+            </div>
+            <div class="wizard-step active">
+              <div class="step-num">2</div>
+              <div class="step-label">录入业务资料</div>
+              <div class="step-sub">0%</div>
+            </div>
+            <div class="wizard-step done">
+              <div class="step-num">3</div>
+              <div class="step-label">录入财务数据</div>
+              <div class="step-sub">100%</div>
+            </div>
+            <div class="wizard-step">
+              <div class="step-num">4</div>
+              <div class="step-label">维护期初资料</div>
+              <div class="step-sub">0%</div>
+            </div>
+            <div class="wizard-step">
+              <div class="step-num">5</div>
+              <div class="step-label">个性化设置</div>
+              <div class="step-sub">0%</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">近期凭证 <button class="btn btn-outline btn-sm" onclick="switchPage('finance',document.querySelector('[data-page=finance]'))">查看全部 →</button></div>
+            <table><thead><tr><th>日期</th><th>摘要</th><th>借方金额</th><th>贷方金额</th><th>状态</th></tr></thead><tbody id="recentVouchers"></tbody></table>
+          </div>
+        </div>
+
+        <!-- ====== 账务处理 ====== -->
+        <div class="page" id="pageFinance">
+          <div class="card">
+            <div class="card-title">
+              <span>凭证管理</span>
+              <button class="btn btn-primary btn-sm" onclick="showVoucherForm()">+ 新增凭证</button>
+            </div>
+            <table><thead><tr><th>日期</th><th>摘要</th><th>借方</th><th>贷方</th><th>状态</th></tr></thead><tbody id="voucherList"></tbody></table>
+          </div>
+          <div class="card">
+            <div class="card-title">快捷入口</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-outline btn-sm" onclick="showVoucherForm()">📝 录凭证</button>
+              <button class="btn btn-outline btn-sm">🔍 查凭证</button>
+              <button class="btn btn-outline btn-sm">📋 明细账</button>
+              <button class="btn btn-outline btn-sm">📊 科目余额表</button>
+              <button class="btn btn-outline btn-sm">📈 总分类账</button>
+              <button class="btn btn-outline btn-sm">📑 期末结账</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== 财务报表 ====== -->
+        <div class="page" id="pageReport">
+          <div class="card">
+            <div class="card-title">财务报表</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+              <div class="stat-item" style="cursor:pointer"><div style="font-size:24px;margin-bottom:4px">📊</div><div style="font-weight:600;font-size:14px">利润表</div><div style="color:#999;font-size:12px">查看企业盈利情况</div></div>
+              <div class="stat-item" style="cursor:pointer"><div style="font-size:24px;margin-bottom:4px">📋</div><div style="font-weight:600;font-size:14px">资产负债表</div><div style="color:#999;font-size:12px">查看资产与负债</div></div>
+              <div class="stat-item" style="cursor:pointer"><div style="font-size:24px;margin-bottom:4px">💰</div><div style="font-weight:600;font-size:14px">现金流量表</div><div style="color:#999;font-size:12px">查看现金流动</div></div>
+              <div class="stat-item" style="cursor:pointer"><div style="font-size:24px;margin-bottom:4px">📈</div><div style="font-weight:600;font-size:14px">费用明细表</div><div style="color:#999;font-size:12px">查看费用构成</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== 出纳管理 ====== -->
+        <div class="page" id="pageCashier">
+          <div class="card">
+            <div class="card-title">账户管理</div>
+            <table><thead><tr><th>账户名称</th><th>编码</th><th>余额</th><th>操作</th></tr></thead><tbody>
+              <tr><td>银行存款-工行</td><td>1002</td><td>586,000.00</td><td><button class="btn btn-sm btn-outline">查看明细</button></td></tr>
+              <tr><td>库存现金</td><td>1001</td><td>8,500.00</td><td><button class="btn btn-sm btn-outline">查看明细</button></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <!-- ====== 基础资料 ====== -->
+        <div class="page" id="pageBasic">
+          <div class="card">
+            <div class="card-title">
+              <span>商品信息</span>
+              <button class="btn btn-primary btn-sm" onclick="showGoodsForm()">+ 新增商品</button>
+            </div>
+            <div class="search-bar"><input type="text" id="goodsSearch" placeholder="搜索商品名称..." oninput="renderGoods()"></div>
+            <table><thead><tr><th>名称</th><th>编码</th><th>类别</th><th>单位</th><th>规格</th><th>单价</th><th>操作</th></tr></thead><tbody id="goodsList"></tbody></table>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="card">
+              <div class="card-title">客户列表 <button class="btn btn-outline btn-sm" onclick="showCustomerForm()">+ 新增</button></div>
+              <table><thead><tr><th>名称</th><th>联系人</th><th>电话</th></tr></thead><tbody id="customerList"></tbody></table>
+            </div>
+            <div class="card">
+              <div class="card-title">供应商</div>
+              <table><thead><tr><th>名称</th><th>联系人</th><th>电话</th></tr></thead><tbody id="supplierList"></tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">财务资料快捷入口</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-outline btn-sm">📁 科目</button>
+              <button class="btn btn-outline btn-sm">🏦 账户管理</button>
+              <button class="btn btn-outline btn-sm">💱 币别</button>
+              <button class="btn btn-outline btn-sm">📝 凭证字</button>
+              <button class="btn btn-outline btn-sm">📋 结算方式</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== 系统设置 ====== -->
+        <div class="page" id="pageSetting">
+          <div class="card">
+            <div class="card-title">系统参数</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group"><label>企业名称</label><input value="潘普洛纳生物"></div>
+              <div class="form-group"><label>管理员账号</label><input value="15606029268" disabled></div>
+              <div class="form-group"><label>会计期间</label><input value="2026年01月 - 2026年12月"></div>
+              <div class="form-group"><label>记账本位币</label><input value="人民币 (CNY)"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">用户管理</div>
+            <table><thead><tr><th>账号</th><th>姓名</th><th>角色</th></tr></thead><tbody><tr><td>15606029268</td><td>管理员</td><td><span class="badge badge-blue">管理员</span></td></tr></tbody></table>
+          </div>
+        </div>
+
+        <!-- 占位页面 -->
+        <div class="page" id="pagePlaceholder">
+          <div class="card" style="text-align:center;padding:60px">
+            <div style="font-size:48px;margin-bottom:16px">🚧</div>
+            <div style="font-size:18px;color:#555;margin-bottom:8px">功能开发中</div>
+            <div style="color:#999;font-size:14px">该模块正在完善，敬请期待</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <h3 id="modalTitle">标题</h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+let state = { user: null, goods: [], customers: [], suppliers: [], vouchers: [] };
+
+const API = {
+  get(url){ return fetch(url,{headers:{'x-auth-token':localStorage.token}}).then(r=>r.ok?r.json():null); },
+  post(url,data){ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-auth-token':localStorage.token},body:JSON.stringify(data)}).then(r=>r.json()); },
+  del(url){ return fetch(url,{method:'DELETE',headers:{'x-auth-token':localStorage.token}}).then(r=>r.json()); }
+};
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+async function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  document.getElementById('loginError').textContent = '';
+  if(!u||!p){ document.getElementById('loginError').textContent='请输入账号和密码'; return; }
+  const r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+  if(!r.ok){ document.getElementById('loginError').textContent=(await r.json()).error||'登录失败'; return; }
+  const d = await r.json();
+  localStorage.token = d.data.user.id;
+  state.user = d.data.user;
+  document.getElementById('loginPage').classList.remove('show');
+  document.getElementById('appPage').classList.add('show');
+  document.getElementById('userName').textContent = d.data.user.nickname;
+  document.getElementById('userAvatar').textContent = d.data.user.nickname.charAt(0);
+  loadAll();
+}
+
+function logout() { localStorage.removeItem('token'); document.getElementById('appPage').classList.remove('show'); document.getElementById('loginPage').classList.add('show'); }
+
+function switchPage(page, el) {
+  if(page==='asset'||page==='salary'){ page='placeholder'; }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.side-item').forEach(m=>m.classList.remove('active'));
+  const target = document.getElementById('page'+page.charAt(0).toUpperCase()+page.slice(1));
+  if(target) target.classList.add('active');
+  if(el) el.classList.add('active');
+  if(page==='home') loadDashboard();
+  if(page==='basic') loadGoods();
+  if(page==='finance') loadVouchers();
+}
+
+async function loadAll() {
+  state.goods = await API.get('/api/goods')||[];
+  state.customers = await API.get('/api/customers')||[];
+  state.suppliers = await API.get('/api/suppliers')||[];
+  state.vouchers = await API.get('/api/vouchers')||[];
+  loadDashboard();
+}
+
+async function loadDashboard() {
+  const d = await API.get('/api/dashboard');
+  if(d){ document.getElementById('statGoods').textContent=d.goodsCount;
+    document.getElementById('statCustomers').textContent=d.customerCount;
+    document.getElementById('statSuppliers').textContent=d.supplierCount;
+    document.getElementById('statVouchers').textContent=d.voucherCount; }
+  document.getElementById('recentVouchers').innerHTML = state.vouchers.slice(0,3).map(v =>
+    `<tr><td>${esc(v.date)}</td><td>${esc(v.summary)}</td><td>${v.debit.toFixed(2)}</td><td>${v.credit.toFixed(2)}</td><td><span class="badge badge-green">${esc(v.status)}</span></td></tr>`
+  ).join('') || '<tr><td colspan="5"><div class="empty-state">暂无凭证</div></td></tr>';
+}
+
+// Goods
+function renderGoods() {
+  const q = (document.getElementById('goodsSearch').value||'').toLowerCase();
+  const list = state.goods.filter(g => g.name.toLowerCase().includes(q));
+  document.getElementById('goodsList').innerHTML = list.length ? list.map(g =>
+    `<tr><td><strong>${esc(g.name)}</strong></td><td>${esc(g.code)}</td><td>${esc(g.category)}</td><td>${esc(g.unit)}</td><td>${esc(g.spec)}</td><td>${esc(g.price)}</td><td><button class="btn btn-sm btn-danger" onclick="delGoods(${g.id})">删除</button></td></tr>`
+  ).join('') : '<tr><td colspan="7"><div class="empty-state">暂无商品</div></td></tr>';
+}
+
+function loadGoods() { renderGoods(); renderCustomers(); renderSuppliers(); }
+
+function showGoodsForm() {
+  document.getElementById('modalTitle').textContent='新增商品';
+  document.getElementById('modalBody').innerHTML=`
+    <div class="form-row"><div class="form-group"><label>商品名称 *</label><input id="f_gName"></div>
+    <div class="form-group"><label>编码</label><input id="f_gCode"></div></div>
+    <div class="form-row"><div class="form-group"><label>类别</label><select id="f_gCat"><option>试剂</option><option>耗材</option><option>仪器</option></select></div>
+    <div class="form-group"><label>单位</label><input id="f_gUnit" value="个"></div></div>
+    <div class="form-row"><div class="form-group"><label>规格</label><input id="f_gSpec"></div>
+    <div class="form-group"><label>单价</label><input id="f_gPrice" type="number"></div></div>`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="addGoods()">保存</button>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function addGoods() {
+  await API.post('/api/goods',{name:document.getElementById('f_gName').value,code:document.getElementById('f_gCode').value,category:document.getElementById('f_gCat').value,unit:document.getElementById('f_gUnit').value,spec:document.getElementById('f_gSpec').value,price:parseFloat(document.getElementById('f_gPrice').value)||0});
+  closeModal(); state.goods = await API.get('/api/goods')||[]; renderGoods();
+}
+async function delGoods(id) { await API.del('/api/goods/'+id); state.goods = await API.get('/api/goods')||[]; renderGoods(); }
+
+function renderCustomers() {
+  document.getElementById('customerList').innerHTML = state.customers.length ? state.customers.map(c =>
+    `<tr><td>${esc(c.name)}</td><td>${esc(c.contact)}</td><td>${esc(c.phone)}</td></tr>`
+  ).join('') : '<tr><td colspan="3"><div class="empty-state">暂无客户</div></td></tr>';
+}
+function renderSuppliers() {
+  document.getElementById('supplierList').innerHTML = state.suppliers.length ? state.suppliers.map(s =>
+    `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${esc(s.phone)}</td></tr>`
+  ).join('') : '<tr><td colspan="3"><div class="empty-state">暂无供应商</div></td></tr>';
+}
+
+function showCustomerForm() {
+  document.getElementById('modalTitle').textContent='新增客户';
+  document.getElementById('modalBody').innerHTML=`
+    <div class="form-row"><div class="form-group"><label>客户名称 *</label><input id="f_cName"></div>
+    <div class="form-group"><label>编码</label><input id="f_cCode"></div></div>
+    <div class="form-row"><div class="form-group"><label>联系人</label><input id="f_cContact"></div>
+    <div class="form-group"><label>电话</label><input id="f_cPhone"></div></div>`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="addCustomer()">保存</button>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function addCustomer() {
+  await API.post('/api/customers',{name:document.getElementById('f_cName').value,code:document.getElementById('f_cCode').value,contact:document.getElementById('f_cContact').value,phone:document.getElementById('f_cPhone').value});
+  closeModal(); state.customers = await API.get('/api/customers')||[]; renderCustomers();
+}
+
+// Vouchers
+function loadVouchers() {
+  document.getElementById('voucherList').innerHTML = state.vouchers.length ? state.vouchers.map(v =>
+    `<tr><td>${esc(v.date)}</td><td>${esc(v.summary)}</td><td>${v.debit.toFixed(2)}</td><td>${v.credit.toFixed(2)}</td><td><span class="badge badge-green">${esc(v.status)}</span></td></tr>`
+  ).join('') : '<tr><td colspan="5"><div class="empty-state">暂无凭证</div></td></tr>';
+}
+
+function showVoucherForm() {
+  document.getElementById('modalTitle').textContent='新增凭证';
+  const d = new Date().toISOString().split('T')[0];
+  document.getElementById('modalBody').innerHTML=`
+    <div class="form-group"><label>日期</label><input id="f_vDate" type="date" value="${d}"></div>
+    <div class="form-group"><label>摘要 *</label><input id="f_vSummary"></div>
+    <div class="form-row"><div class="form-group"><label>借方金额</label><input id="f_vDebit" type="number" step="0.01"></div>
+    <div class="form-group"><label>贷方金额</label><input id="f_vCredit" type="number" step="0.01"></div></div>`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="addVoucher()">保存</button>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function addVoucher() {
+  await API.post('/api/vouchers',{date:document.getElementById('f_vDate').value,summary:document.getElementById('f_vSummary').value,debit:parseFloat(document.getElementById('f_vDebit').value)||0,credit:parseFloat(document.getElementById('f_vCredit').value)||0,status:'已审核'});
+  closeModal(); state.vouchers = await API.get('/api/vouchers')||[]; loadVouchers();
+}
+
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.getElementById('loginPage').classList.contains('show'))doLogin()});
+
+// Auto login if token exists
+if(localStorage.token){
+  fetch('/api/me',{headers:{'x-auth-token':localStorage.token}}).then(r=>r.ok?r.json():null).then(u=>{
+    if(u){state.user=u;document.getElementById('loginPage').classList.remove('show');document.getElementById('appPage').classList.add('show');document.getElementById('userName').textContent=u.nickname;document.getElementById('userAvatar').textContent=u.nickname.charAt(0);loadAll();}
+  });
+}
+</script>
+</body>
+</html>
