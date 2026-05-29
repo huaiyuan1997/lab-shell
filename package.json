@@ -1,0 +1,13 @@
+{
+  "name": "lab-shell",
+  "version": "1.0.0",
+  "description": "鹰谷数字化实验室 - 轻量运行版",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
