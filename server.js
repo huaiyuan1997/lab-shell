@@ -1,13 +1,19 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const fileUpload = require('express-fileupload');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(__dirname, 'data', 'db.json');
+const UPLOAD_DIR = path.join(__dirname, 'public', 'uploads');
 
-app.use(express.json({limit:'10mb'}));
+app.use(express.json({limit:'50mb'}));
+app.use(express.urlencoded({limit:'50mb', extended: true}));
+app.use(fileUpload({ limits: { fileSize: 100 * 1024 * 1024 }, createParentPath: true }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 function now() {
   return new Date().toISOString().split('T')[0];
@@ -32,6 +38,8 @@ function loadData() {
     data.experiments.forEach(e => {
       if (!e.versions) e.versions = [];
       if (!e.signHistory) e.signHistory = [];
+      if (!e.smiles) e.smiles = '';
+      if (!e.files) e.files = [];
     });
     // Sync admin password from default data (for password changes)
     const defaultUser = getDefaultData().users[0];
@@ -71,12 +79,14 @@ function getDefaultData() {
         id: 1, projectId: 1, title: '化合物XXX的合成实验',
         content: '## 实验目的\n合成目标化合物XXX\n\n## 实验步骤\n1. 称取原料A 5.0g\n2. 加入溶剂B 50mL\n3. 升温至80°C反应2h\n4. TLC监测反应进程\n\n## 实验结果\n得到白色固体3.2g，收率65%',
         status: '草稿', createdBy: '齐先生', createdAt: '2026-02-15', updatedAt: '2026-02-16',
+        smiles: 'CC(=O)Oc1ccccc1C(=O)O', files: [],
         versions: [], signHistory: []
       },
       {
         id: 2, projectId: 1, title: 'HPLC纯度分析',
         content: '## 实验目的\n测定化合物XXX的纯度\n\n## 实验方法\n- HPLC条件：C18色谱柱\n- 流动相：乙腈/水=70/30\n- 检测波长：254nm\n\n## 结果\n纯度>98%，符合要求',
         status: '已签批', createdBy: '齐先生', createdAt: '2026-02-20', updatedAt: '2026-02-20',
+        smiles: '', files: [],
         versions: [], signHistory: [
           { action: '提交', user: '齐先生', time: '2026-02-25 14:30', comment: '' },
           { action: '签批', user: '刘家辉', time: '2026-02-28 09:15', comment: '审核通过，数据完整' }
@@ -86,6 +96,7 @@ function getDefaultData() {
         id: 3, projectId: 1, title: 'NMR结构确证',
         content: '## 实验目的\n确证化合物XXX的结构\n\n## 仪器\nBruker 400MHz NMR\n\n## 结果\n1H NMR (400MHz, CDCl3): δ 7.26-7.32 (m, 5H), 3.68 (s, 3H), 2.45 (t, 2H), 1.62 (m, 2H)\n\n结论：结构与目标一致',
         status: '已提交', createdBy: '齐先生', createdAt: '2026-03-10', updatedAt: '2026-03-10',
+        smiles: 'c1ccccc1', files: [],
         versions: [], signHistory: [
           { action: '提交', user: '齐先生', time: '2026-03-12 11:00', comment: '请审核' }
         ]
@@ -257,6 +268,27 @@ app.delete('/api/tasks/:id', auth, (req, res) => {
   res.json({ success: true });
 });
 
+// ============== 附件上传 ==============
+app.post('/api/upload', auth, (req, res) => {
+  if (!req.files || !req.files.file) return res.status(400).json({ error: '未选择文件' });
+  const file = req.files.file;
+  const ext = path.extname(file.name);
+  const safeName = `${Date.now()}_${Math.random().toString(36).slice(2,8)}${ext}`;
+  const targetPath = path.join(UPLOAD_DIR, safeName);
+  file.mv(targetPath, (err) => {
+    if (err) return res.status(500).json({ error: '上传失败' });
+    res.json({ filename: safeName, originalName: file.name, size: file.size, url: `/uploads/${safeName}` });
+  });
+});
+
+app.post('/api/upload/delete', auth, (req, res) => {
+  const { url } = req.body;
+  if (!url) return res.status(400).json({ error: '缺少参数' });
+  const filePath = path.join(__dirname, 'public', url);
+  if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  res.json({ success: true });
+});
+
 // ============== 实验记录（含FDA数据完整性功能） ==============
 app.get('/api/experiments', auth, (req, res) => res.json(req.db.experiments));
 
@@ -280,6 +312,7 @@ app.post('/api/experiments', auth, (req, res) => {
   const e = {
     id: db.nextId.experiment++, projectId: projectId || null,
     title, content: content || '', status: '草稿',
+    smiles: req.body.smiles || '', molfile: req.body.molfile || '', drawing: req.body.drawing || '', files: [],
     createdBy: req.user.nickname,
     createdAt: now(), updatedAt: now(),
     versions: [], signHistory: []

@@ -4,17 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>数字化实验室</title>
+<link rel="stylesheet" href="/lib/frappe-gantt.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{background:#f5f6fa;height:100vh;overflow:hidden}
-
-/* === 登录页面（原版复刻） === */
+/* 登录页 */
 .login-page{position:relative;height:100vh;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 580"><rect fill="%231a237e" width="1920" height="580"/><circle fill="%233f51b5" opacity=".15" cx="200" cy="100" r="300"/><circle fill="%233f51b5" opacity=".1" cx="1500" cy="400" r="250"/><circle fill="%233f51b5" opacity=".08" cx="900" cy="500" r="200"/></svg>') center top/cover no-repeat}
 .login-header{position:absolute;top:0;left:0;right:0;z-index:100;padding:20px 0;width:1200px;margin:0 auto;left:50%;transform:translateX(-50%);display:flex;align-items:center;color:#fff}
 .login-header .logo-text{display:flex;align-items:center;gap:12px;cursor:pointer}
 .login-header .logo-text span{font-size:17px;letter-spacing:2px}
 .login-header .logo-text .s-line{width:0;height:18px;border-left:1px solid rgba(255,255,255,.4);margin:0 18px}
-.login-header .logo-text img{height:40px;border:none}
 .login-header .lang-box{margin:4px 0 0 auto;display:flex;align-items:center;gap:4px;cursor:pointer;font-size:13px;position:relative}
 .login-header .lang-box .global-ico{width:14px;height:14px;border:2px solid #fff;border-radius:50%;display:inline-block}
 .login-header .lang-box .arrow-down{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #fff;margin-left:4px}
@@ -25,7 +24,6 @@ body{background:#f5f6fa;height:100vh;overflow:hidden}
 .login-header .lang-box .lang-dropdown li .radio-ico{width:14px;height:14px;border:2px solid #ddd;border-radius:50%;display:inline-block;position:relative}
 .login-header .lang-box .lang-dropdown li .radio-ico.active{border-color:#1388ff}
 .login-header .lang-box .lang-dropdown li .radio-ico.active::after{content:'';position:absolute;width:8px;height:8px;background:#1388ff;border-radius:50%;top:1px;left:1px}
-
 .login-main{position:relative;width:1200px;margin:0 auto;height:580px}
 .login-box{position:absolute;width:385px;right:0;top:43%;transform:translateY(-50%);background:#fff;border-radius:15px;padding:25px 50px 20px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
 .login-box .part{position:relative;margin-bottom:15px;border-radius:4px}
@@ -42,16 +40,12 @@ body{background:#f5f6fa;height:100vh;overflow:hidden}
 .login-box .login-btn{width:100%;padding:6px 21px;line-height:36px;background:#1388ff;color:#fff;border:none;border-radius:4px;font-size:16px;cursor:pointer;transition:.2s;margin-bottom:10px;text-align:center}
 .login-box .login-btn:hover{background:#0071e3}
 .login-error{color:#e74c3c;text-align:center;font-size:13px;line-height:28px;min-height:20px;padding:0 0 1em}
-.login-box .ip-addr{text-align:right;font-size:12px;color:#999;margin-top:5px}
 .login-page .login-footer{position:absolute;bottom:0;width:100%;text-align:center;padding:30px 0;font-size:12px;z-index:100}
 .login-page .login-footer .company{color:#999;padding-top:10px}
-.login-page .login-footer a{color:#999;padding:0 4px;text-decoration:none}
-
-/* === 主布局 === */
+/* 主布局 */
 .app-page{display:none;height:100vh;flex-direction:column}
 .header{height:56px;background:#1a237e;display:flex;align-items:center;padding:0 20px;color:#fff;flex-shrink:0}
 .header .logo-area{display:flex;align-items:center;gap:12px;min-width:200px}
-.header .logo-area img{height:32px}
 .header .logo-area span{font-size:16px;letter-spacing:1px;font-weight:500}
 .header .right{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:15px}
 .header .right .lang{font-size:13px;cursor:pointer;opacity:.7}
@@ -59,7 +53,6 @@ body{background:#f5f6fa;height:100vh;overflow:hidden}
 .header .right .user .avatar{width:30px;height:30px;border-radius:50%;background:#5c6bc0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
 .header .right .logout-btn{font-size:13px;cursor:pointer;opacity:.7;padding:4px 10px;border:1px solid rgba(255,255,255,.3);border-radius:4px}
 .header .right .logout-btn:hover{opacity:1;background:rgba(255,255,255,.1)}
-
 .body{display:flex;flex:1;overflow:hidden}
 .sidebar{width:200px;background:#fff;border-right:1px solid #e8e8e8;overflow-y:auto;flex-shrink:0}
 .sidebar .menu-item{padding:12px 20px;cursor:pointer;display:flex;align-items:center;gap:10px;color:#555;font-size:14px;border-left:3px solid transparent;transition:.15s}
@@ -68,14 +61,6 @@ body{background:#f5f6fa;height:100vh;overflow:hidden}
 .sidebar .menu-item .icon{font-size:18px;width:22px;text-align:center}
 .sidebar .menu-group{padding:10px 20px 4px;font-size:11px;color:#999;text-transform:uppercase;letter-spacing:1px}
 .content{flex:1;overflow-y:auto;padding:20px 25px;background:#f5f6fa}
-
-/* === Tab标题栏 === */
-.tab-bar{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid #e8e8e8;background:#fff;padding:0 25px;flex-shrink:0}
-.tab-item{padding:12px 20px;cursor:pointer;font-size:14px;color:#666;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.15s}
-.tab-item.active{color:#1388ff;border-bottom-color:#1388ff;font-weight:600}
-.tab-item:hover{color:#1388ff}
-
-/* === 卡片 === */
 .card{background:#fff;border-radius:8px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .card-title{font-size:16px;font-weight:600;color:#333;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:20px}
@@ -84,7 +69,6 @@ body{background:#f5f6fa;height:100vh;overflow:hidden}
 .stat-card .label{font-size:13px;color:#888;margin-top:5px}
 .stat-card .num.green{color:#27ae60}
 .stat-card .num.orange{color:#e67e22}
-
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{background:#f8f9fa;padding:10px 12px;text-align:left;font-weight:600;color:#555;border-bottom:2px solid #e8e8e8}
 td{padding:10px 12px;border-bottom:1px solid #f0f0f0;color:#444}
@@ -95,8 +79,7 @@ tr:hover td{background:#f8faff}
 .badge-orange{background:#fef5e7;color:#e67e22}
 .badge-gray{background:#f0f0f0;color:#888}
 .badge-red{background:#fde8e8;color:#e74c3c}
-
-.btn{padding:6px 16px;border:none;border-radius:4px;cursor:pointer;font-size:13px;transition:.15s}
+.btn{padding:6px 16px;border:none;border-radius:4px;cursor:pointer;font-size:13px;transition:.15s;line-height:normal}
 .btn-primary{background:#1388ff;color:#fff}
 .btn-primary:hover{background:#0071e3}
 .btn-success{background:#27ae60;color:#fff}
@@ -107,169 +90,127 @@ tr:hover td{background:#f8faff}
 .btn-outline{background:transparent;border:1px solid #ddd;color:#666}
 .btn-outline:hover{border-color:#1388ff;color:#1388ff}
 .btn-group{display:flex;gap:6px}
-
-/* === 表单 === */
 .form-group{margin-bottom:14px}
 .form-group label{display:block;font-size:13px;color:#555;margin-bottom:4px;font-weight:500}
 .form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:4px;font-size:13px;transition:.15s}
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#1388ff;outline:none;box-shadow:0 0 4px rgba(19,136,255,.2)}
 .form-group textarea{min-height:80px;resize:vertical}
+.form-group input[disabled],.form-group textarea[disabled]{background:#f5f5f5;color:#999;cursor:not-allowed}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-
-/* === Modal === */
 .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:1000;justify-content:center;align-items:center}
 .modal-overlay.show{display:flex}
 .modal-box{background:#fff;border-radius:10px;width:600px;max-width:90vw;max-height:85vh;overflow-y:auto;padding:25px 30px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
 .modal-box.wide{width:800px}
 .modal-box h3{font-size:18px;margin-bottom:20px;color:#333}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:15px;border-top:1px solid #eee}
-
-/* === Markdown预览 === */
 .markdown-content{line-height:1.7;font-size:14px;color:#333}
 .markdown-content h2{font-size:16px;margin:16px 0 8px;color:#222;border-bottom:1px solid #eee;padding-bottom:4px}
 .markdown-content h3{font-size:15px;margin:12px 0 6px;color:#333}
 .markdown-content ul,.markdown-content ol{padding-left:20px;margin:6px 0}
 .markdown-content li{margin:3px 0}
 .markdown-content p{margin:6px 0}
-
-/* === 状态条 === */
 .progress-bar{height:6px;background:#eee;border-radius:3px;overflow:hidden;min-width:80px}
 .progress-bar .fill{height:100%;background:#1388ff;border-radius:3px;transition:.3s}
 .progress-bar .fill.green{background:#27ae60}
 .progress-bar .fill.orange{background:#e67e22}
-
-/* 空状态 */
 .empty-state{text-align:center;padding:40px 20px;color:#aaa;font-size:14px}
-.empty-state .icon{font-size:48px;margin-bottom:10px}
-
-/* 页面切换 */
 .page{display:none}
 .page.active{display:block}
-
-/* 搜索框 */
 .search-bar{display:flex;gap:10px;margin-bottom:15px}
 .search-bar input{flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:4px;font-size:13px}
-
-/* 响应式 */
+/* 附件上传 */
+.upload-zone{border:2px dashed #ddd;border-radius:8px;padding:30px;text-align:center;color:#999;cursor:pointer;transition:.2s;margin-bottom:10px}
+.upload-zone:hover{border-color:#1388ff;color:#1388ff;background:#f0f4ff}
+.upload-zone.dragover{border-color:#1388ff;background:#e8f0fe}
+.file-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.file-item{background:#f5f6fa;border:1px solid #e8e8e8;border-radius:4px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-size:12px}
+.file-item img{width:32px;height:32px;object-fit:cover;border-radius:4px}
+.file-item .del{cursor:pointer;color:#e74c3c;font-size:16px;line-height:1}
+/* 结构编辑器画布 */
+.structure-canvas{border:1px solid #eee;border-radius:8px;min-height:200px;display:flex;align-items:center;justify-content:center;background:#fafafa}
+.structure-canvas canvas{max-width:100%;max-height:250px}
+/* SMILES预设按钮 */
+.smiles-preset{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.smiles-preset span{padding:3px 10px;border:1px solid #ddd;border-radius:14px;font-size:11px;cursor:pointer;transition:.15s}
+.smiles-preset span:hover{border-color:#1388ff;color:#1388ff;background:#f0f4ff}
+/* Gantt容器 */
+.gantt-wrapper{overflow-x:auto;margin-top:10px}
+.gantt-container{border-radius:8px}
 @media(max-width:1024px){.sidebar{width:160px}.sidebar .menu-item{padding:10px 14px;font-size:13px}}
+
+/* ====== 画图板 ====== */
+.draw-toolbar{display:flex;gap:6px;padding:8px;background:#f8f9fa;border-radius:6px 6px 0 0;border:1px solid #e0e0e0;border-bottom:none;flex-wrap:wrap;align-items:center}
+.draw-toolbar .sep{width:1px;height:24px;background:#e0e0e0;margin:0 4px}
+.draw-toolbar .dt-btn{width:32px;height:32px;border:1px solid transparent;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;background:transparent;transition:.12s}
+.draw-toolbar .dt-btn:hover{background:#e8e8e8}
+.draw-toolbar .dt-btn.active{border-color:#1388ff;background:#e8f0fe;color:#1388ff}
+.draw-toolbar .dt-btn.color-btn{position:relative;padding:0;overflow:hidden}
+.draw-toolbar .dt-btn.color-btn input[type=color]{position:absolute;top:-4px;left:-4px;width:40px;height:40px;cursor:pointer;opacity:0}
+.draw-toolbar .dt-btn .color-swatch{width:18px;height:18px;border-radius:50%;border:1px solid #ddd}
+.draw-toolbar .size-slider{display:flex;align-items:center;gap:6px;font-size:12px;color:#888;padding:0 6px}
+.draw-toolbar .size-slider input[type=range]{width:60px;height:4px}
+.draw-canvas-wrap{position:relative;background:#fff;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 6px 6px;overflow:hidden}
+.draw-canvas-wrap canvas{display:block;width:100%;height:450px;cursor:crosshair;touch-action:none}
+.draw-status{font-size:12px;color:#999;padding:4px 10px;background:#fafafa;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 6px 6px;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
-
-<!-- ==================== 登录页（原版复刻） ==================== -->
 <div class="login-page" id="loginPage">
-  <!-- 顶部栏 -->
   <div class="login-header">
-    <div class="logo-text">
-      <span style="font-size:28px;font-weight:bold">🧪</span>
-      <span class="s-line"></span>
-      <span>数字化实验室</span>
-    </div>
+    <div class="logo-text"><span style="font-size:28px;font-weight:bold">🧪</span><span class="s-line"></span><span>数字化实验室</span></div>
     <div class="lang-box" onclick="toggleLang(this)">
-      <i class="global-ico"></i>
-      <span id="langLabel">ZH</span>
-      <i class="arrow-down"></i>
+      <i class="global-ico"></i><span id="langLabel">ZH</span><i class="arrow-down"></i>
       <ul class="lang-dropdown">
         <li onclick="event.stopPropagation();setLang('EN')"><i class="radio-ico"></i><span>English - EN</span></li>
         <li onclick="event.stopPropagation();setLang('zh-CN')"><i class="radio-ico active"></i><span>简体中文 - ZH</span></li>
       </ul>
     </div>
   </div>
-
-  <!-- 登录表单 -->
   <div class="login-main">
     <div class="login-box">
       <p style="text-align:center;color:#1388ff;font-size:24px;margin-bottom:20px">登录</p>
-      <div class="part" id="userPart">
-        <input type="text" id="loginUser" placeholder="账号" value="Pamqhy" autocomplete="new-password">
-        <i class="input-icon">👤</i>
-      </div>
-      <div class="part" id="pwdPart">
-        <input type="password" id="loginPass" placeholder="密码" value="123456" autocomplete="new-password">
-        <i class="input-icon">🔒</i>
-        <span class="visible-pwd" onclick="togglePwd()"></span>
-      </div>
-      <div class="remember">
-        <input type="checkbox" id="rememberPwd" checked><label for="rememberPwd">记住密码</label>
-      </div>
+      <div class="part" id="userPart"><input type="text" id="loginUser" placeholder="账号" value="Pamqhy" autocomplete="new-password"><i class="input-icon">👤</i></div>
+      <div class="part" id="pwdPart"><input type="password" id="loginPass" placeholder="密码" value="123456" autocomplete="new-password"><i class="input-icon">🔒</i><span class="visible-pwd" onclick="togglePwd()"></span></div>
+      <div class="remember"><input type="checkbox" id="rememberPwd" checked><label for="rememberPwd">记住密码</label></div>
       <div class="login-error" id="loginError"></div>
       <div class="login-btn" id="loginBtn" onclick="doLogin()">登 录</div>
-      <p class="ip-addr">数字化实验室 v1.0</p>
     </div>
   </div>
-
-  <!-- 页脚 -->
-  <div class="login-footer">
-    <div class="company">
-      Digital Lab v1.0 | 数字化实验室管理系统
-    </div>
-  </div>
+  <div class="login-footer"><div class="company">Digital Lab v1.0 | 数字化实验室管理系统</div></div>
 </div>
 
-<!-- ==================== 主应用 ==================== -->
 <div class="app-page" id="appPage">
-  <!-- 顶部导航 -->
   <div class="header">
-    <div class="logo-area">
-      <span>🧪</span>
-      <span>数字化实验室</span>
-    </div>
+    <div class="logo-area"><span>🧪</span><span>数字化实验室</span></div>
     <div class="right">
       <span class="lang">ZH</span>
-      <div class="user">
-        <div class="avatar" id="userAvatar">齐</div>
-        <span id="userName">齐先生</span>
-      </div>
+      <div class="user"><div class="avatar" id="userAvatar">齐</div><span id="userName">齐先生</span></div>
       <span class="logout-btn" onclick="logout()">退出</span>
     </div>
   </div>
-
-  <!-- 主体 -->
   <div class="body">
-    <!-- 左侧菜单 -->
     <div class="sidebar">
-      <div class="menu-item active" data-page="dashboard" onclick="switchPage('dashboard',this)">
-        <span class="icon">🏠</span> 首页
-      </div>
+      <div class="menu-item active" data-page="dashboard" onclick="switchPage('dashboard',this)"><span class="icon">🏠</span> 首页</div>
       <div class="menu-group">应用中心</div>
-      <div class="menu-item" data-page="projects" onclick="switchPage('projects',this)">
-        <span class="icon">📋</span> 项目管理
-      </div>
-      <div class="menu-item" data-page="experiments" onclick="switchPage('experiments',this)">
-        <span class="icon">🔬</span> 实验记录本
-      </div>
+      <div class="menu-item" data-page="projects" onclick="switchPage('projects',this)"><span class="icon">📋</span> 项目管理</div>
+      <div class="menu-item" data-page="experiments" onclick="switchPage('experiments',this)"><span class="icon">🔬</span> 实验记录本</div>
       <div class="menu-group">用户中心</div>
-      <div class="menu-item" data-page="profile" onclick="switchPage('profile',this)">
-        <span class="icon">👤</span> 个人信息
-      </div>
-      <div class="menu-item" data-page="messages" onclick="switchPage('messages',this)">
-        <span class="icon">✉️</span> 消息中心
-      </div>
-      <div class="menu-item" data-page="schedule" onclick="switchPage('schedule',this)">
-        <span class="icon">📅</span> 我的日程
-      </div>
-      <div class="menu-item" data-page="todo" onclick="switchPage('todo',this)">
-        <span class="icon">✅</span> 待办事项
-      </div>
+      <div class="menu-item" data-page="profile" onclick="switchPage('profile',this)"><span class="icon">👤</span> 个人信息</div>
+      <div class="menu-item" data-page="messages" onclick="switchPage('messages',this)"><span class="icon">✉️</span> 消息中心</div>
+      <div class="menu-item" data-page="schedule" onclick="switchPage('schedule',this)"><span class="icon">📅</span> 我的日程</div>
+      <div class="menu-item" data-page="todo" onclick="switchPage('todo',this)"><span class="icon">✅</span> 待办事项</div>
       <div class="menu-group">帮助中心</div>
-
-      <div class="menu-item" data-page="videos" onclick="switchPage('videos',this)">
-        <span class="icon">🎬</span> 培训视频
-      </div>
-      <div class="menu-item" data-page="users" onclick="switchPage('users',this)">
-        <span class="icon">👥</span> 用户管理
-      </div>
+      <div class="menu-item" data-page="videos" onclick="switchPage('videos',this)"><span class="icon">🎬</span> 培训视频</div>
+      <div class="menu-item" data-page="users" onclick="switchPage('users',this)"><span class="icon">👥</span> 用户管理</div>
     </div>
 
-    <!-- 内容区域 -->
     <div class="content">
-
-      <!-- ==== 仪表盘 ==== -->
+      <!-- 仪表盘 -->
       <div class="page active" id="pageDashboard">
-        <h2 style="margin-bottom:20px;font-size:20px">欢迎来到 Plug</h2>
+        <h2 style="margin-bottom:20px;font-size:20px">欢迎使用数字化实验室</h2>
         <div class="stats-grid" id="statsGrid">
           <div class="stat-card"><div class="num" id="statProjects">0</div><div class="label">项目总数</div></div>
-          <div class="stat-card"><div class="num green" id="statActiveProjects">0</div><div class="label">进行中项目</div></div>
+          <div class="stat-card"><div class="num green" id="statActiveProjects">0</div><div class="label">进行中</div></div>
           <div class="stat-card"><div class="num orange" id="statTasks">0</div><div class="label">任务总数</div></div>
           <div class="stat-card"><div class="num" id="statExperiments">0</div><div class="label">实验记录</div></div>
           <div class="stat-card"><div class="num green" id="statSigned">0</div><div class="label">已签批</div></div>
@@ -284,34 +225,27 @@ tr:hover td{background:#f8faff}
         </div>
       </div>
 
-      <!-- ==== 项目管理 ==== -->
+      <!-- 项目管理 -->
       <div class="page" id="pageProjects">
         <div class="card">
-          <div class="card-title">
-            <span>项目列表</span>
-            <button class="btn btn-primary" onclick="showProjectForm()">+ 新建项目</button>
-          </div>
-          <div class="search-bar">
-            <input type="text" placeholder="搜索项目名称..." id="projectSearch" oninput="renderProjects()">
-          </div>
+          <div class="card-title"><span>项目列表</span><button class="btn btn-primary" onclick="showProjectForm()">+ 新建项目</button></div>
+          <div class="search-bar"><input type="text" placeholder="搜索项目名称..." id="projectSearch" oninput="renderProjects()"></div>
           <table><thead><tr><th>项目名称</th><th>编号</th><th>负责人</th><th>状态</th><th>创建日期</th><th>截止日期</th><th>操作</th></tr></thead><tbody id="projectList"></tbody></table>
         </div>
       </div>
 
-      <!-- ==== 项目详情（子页面）==== -->
+      <!-- 项目详情 -->
       <div class="page" id="pageProjectDetail">
         <div class="card">
-          <div class="card-title">
-            <span id="projectDetailTitle">项目详情</span>
-            <button class="btn btn-outline" onclick="showProjectsPage()">← 返回列表</button>
-          </div>
+          <div class="card-title"><span id="projectDetailTitle">项目详情</span><button class="btn btn-outline" onclick="showProjectsPage()">← 返回列表</button></div>
           <div id="projectDetailInfo"></div>
         </div>
         <div class="card">
-          <div class="card-title">
-            <span>任务列表</span>
-            <button class="btn btn-primary btn-sm" onclick="showTaskForm()">+ 新建任务</button>
-          </div>
+          <div class="card-title"><span>甘特图</span></div>
+          <div class="gantt-wrapper"><div id="ganttChart"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>任务列表</span><button class="btn btn-primary btn-sm" onclick="showTaskForm()">+ 新建任务</button></div>
           <table><thead><tr><th>任务名称</th><th>负责人</th><th>优先级</th><th>进度</th><th>状态</th><th>截止日期</th><th>操作</th></tr></thead><tbody id="taskList"></tbody></table>
         </div>
         <div class="card">
@@ -320,102 +254,36 @@ tr:hover td{background:#f8faff}
         </div>
       </div>
 
-      <!-- ==== 实验记录本 ==== -->
+      <!-- 实验记录本 -->
       <div class="page" id="pageExperiments">
         <div class="card">
-          <div class="card-title">
-            <span>实验记录</span>
-            <button class="btn btn-primary" onclick="showExpForm()">+ 新建实验</button>
-          </div>
-          <div class="search-bar">
-            <input type="text" placeholder="搜索实验标题..." id="expSearch" oninput="renderExperiments()">
-          </div>
+          <div class="card-title"><span>实验记录</span><button class="btn btn-primary" onclick="showExpForm()">+ 新建实验</button></div>
+          <div class="search-bar"><input type="text" placeholder="搜索实验标题..." id="expSearch" oninput="renderExperiments()"></div>
           <table><thead><tr><th>标题</th><th>所属项目</th><th>状态</th><th>创建人</th><th>更新日期</th><th>操作</th></tr></thead><tbody id="expList"></tbody></table>
         </div>
       </div>
 
-
-      <!-- ==== 消息中心 ==== -->
-      <div class="page" id="pageMessages">
-        <div class="card">
-          <div class="card-title">
-            <span>消息中心</span>
-            <div style="display:flex;gap:6px;align-items:center">
-              <button class="btn btn-sm btn-primary" onclick="markAllRead()">全部标记已读</button>
-              <button class="btn btn-sm btn-outline">历史消息</button>
-              <button class="btn btn-sm btn-outline">未读消息</button>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap" id="msgFilters">
-            <span class="badge badge-blue msg-filter active" style="cursor:pointer" onclick="filterMessages(this,'all')" data-type="all">全部</span>
-            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'Plug')" data-type="Plug">Plug</span>
-            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'InELN')" data-type="InELN">InELN</span>
-            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'InProject')" data-type="InProject">InProject</span>
-          </div>
-          <div style="margin-bottom:10px"><span style="color:#888;font-size:13px" id="msgUnreadCount"></span></div>
-          <table><thead><tr><th style="width:30px"></th><th style="width:70px">来源</th><th>标题</th><th>内容</th><th style="width:140px">时间</th><th style="width:80px">操作</th></tr></thead><tbody id="messageList"></tbody></table>
-        </div>
-      </div>
-
-      <!-- ==== 我的日程 ==== -->
-      <div class="page" id="pageSchedule">
-        <div class="card">
-          <div class="card-title">
-            <span>我的日程</span>
-            <button class="btn btn-primary btn-sm" onclick="showScheduleForm()">+ 新建日程</button>
-          </div>
-          <div id="scheduleList"></div>
-        </div>
-      </div>
-
-      <!-- ==== 待办事项 ==== -->
-      <div class="page" id="pageTodo">
-        <div class="card">
-          <div class="card-title">
-            <span>待办事项</span>
-            <div style="display:flex;gap:6px">
-              <button class="btn btn-sm btn-outline">业务日志</button>
-              <button class="btn btn-sm btn-outline">登录日志</button>
-              <button class="btn btn-sm btn-outline">异常登录</button>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
-            <span class="badge badge-blue log-filter active" style="cursor:pointer" onclick="filterActivityLogs(this,'all')" data-app="all">全部</span>
-            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'InELN')" data-app="InELN">InELN</span>
-            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'InProject')" data-app="InProject">InProject</span>
-            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'Plug')" data-app="Plug">Plug</span>
-          </div>
-          <table><thead><tr><th>时间</th><th>应用</th><th>操作人</th><th>内容</th></tr></thead><tbody id="activityLogBody"></tbody></table>
-        </div>
-      </div>
-
-
-
-      <!-- ==== 培训视频 ==== -->
-      <div class="page" id="pageVideos">
-        <div class="card">
-          <div class="card-title">培训视频</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
-            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">Plug使用介绍</div><div style="color:#999;font-size:12px;margin-top:4px">00:03:43</div></div>
-            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">化合物注册管理系统</div><div style="color:#999;font-size:12px;margin-top:4px">00:13:33</div></div>
-            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">库存管理-库管员</div><div style="color:#999;font-size:12px;margin-top:4px">00:14:11</div></div>
-            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">库存管理-实验员</div><div style="color:#999;font-size:12px;margin-top:4px">00:06:56</div></div>
-            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">项目管理-项目经理</div><div style="color:#999;font-size:12px;margin-top:4px">00:04:29</div></div>
-            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">项目管理 V2.0</div><div style="color:#999;font-size:12px;margin-top:4px">00:26:16</div></div>
-          </div>
-        </div>
-      </div>
-
-            <!-- ==== 实验详情 ==== -->
+      <!-- 实验详情 -->
       <div class="page" id="pageExpDetail">
         <div class="card">
-          <div class="card-title">
-            <span id="expDetailTitle">实验详情</span>
-            <div id="expDetailActions">
-              <button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>
-            </div>
-          </div>
+          <div class="card-title"><span id="expDetailTitle">实验详情</span><div id="expDetailActions"><button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button></div></div>
           <div id="expDetailContent" class="markdown-content"></div>
+          <!-- 化学结构 -->
+          <div id="expStructureSection" style="display:none;margin-top:15px;border-top:1px solid #eee;padding-top:15px">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px">🧬 化学结构 <span id="expMolDownload" style="display:none"><button class="btn btn-sm btn-outline" onclick="downloadMolfile()">💾 下载 .mol (ChemDraw)</button></span></div>
+            <div id="expSmilesDisplay" style="font-size:12px;color:#888;margin-bottom:6px"></div>
+            <div class="structure-canvas" id="expStructureCanvas"></div>
+          </div>
+          <!-- 附件 -->
+          <div id="expAttachments" style="margin-top:15px;border-top:1px solid #eee;padding-top:15px">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px">📎 附件</div>
+            <div id="expFileList" class="file-list"></div>
+          </div>
+          <!-- 实验草图 -->
+          <div id="expDrawingSection" style="display:none;margin-top:15px;border-top:1px solid #eee;padding-top:15px">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px">📐 实验草图</div>
+            <div id="expDrawingDisplay" style="border:1px solid #eee;border-radius:8px;padding:10px;background:#fafafa;text-align:center"></div>
+          </div>
         </div>
         <div class="card" id="expApproveActions"></div>
         <div class="card">
@@ -428,14 +296,63 @@ tr:hover td{background:#f8faff}
         </div>
       </div>
 
-      <!-- ==== 个人信息 ==== -->
+      <!-- 消息中心 -->
+      <div class="page" id="pageMessages">
+        <div class="card">
+          <div class="card-title"><span>消息中心</span><div style="display:flex;gap:6px;align-items:center"><button class="btn btn-sm btn-primary" onclick="markAllRead()">全部标记已读</button></div></div>
+          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap" id="msgFilters">
+            <span class="badge badge-blue msg-filter active" style="cursor:pointer" onclick="filterMessages(this,'all')" data-type="all">全部</span>
+            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'Plug')" data-type="Plug">Plug</span>
+            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'InELN')" data-type="InELN">InELN</span>
+            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'InProject')" data-type="InProject">InProject</span>
+          </div>
+          <div style="margin-bottom:10px"><span style="color:#888;font-size:13px" id="msgUnreadCount"></span></div>
+          <table><thead><tr><th style="width:30px"></th><th style="width:70px">来源</th><th>标题</th><th>内容</th><th style="width:140px">时间</th><th style="width:80px">操作</th></tr></thead><tbody id="messageList"></tbody></table>
+        </div>
+      </div>
+
+      <!-- 日程 -->
+      <div class="page" id="pageSchedule">
+        <div class="card">
+          <div class="card-title"><span>我的日程</span><button class="btn btn-primary btn-sm" onclick="showScheduleForm()">+ 新建日程</button></div>
+          <div id="scheduleList"></div>
+        </div>
+      </div>
+
+      <!-- 待办 -->
+      <div class="page" id="pageTodo">
+        <div class="card">
+          <div class="card-title"><span>操作日志</span></div>
+          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
+            <span class="badge badge-blue log-filter active" style="cursor:pointer" onclick="filterActivityLogs(this,'all')" data-app="all">全部</span>
+            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'InELN')" data-app="InELN">InELN</span>
+            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'InProject')" data-app="InProject">InProject</span>
+            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'Plug')" data-app="Plug">Plug</span>
+          </div>
+          <table><thead><tr><th>时间</th><th>应用</th><th>操作人</th><th>内容</th></tr></thead><tbody id="activityLogBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- 培训视频 -->
+      <div class="page" id="pageVideos">
+        <div class="card">
+          <div class="card-title">培训视频</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
+            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">数字化实验室使用介绍</div><div style="color:#999;font-size:12px;margin-top:4px">00:03:43</div></div>
+            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">项目管理</div><div style="color:#999;font-size:12px;margin-top:4px">00:04:29</div></div>
+            <div class="stat-card" style="cursor:pointer"><div style="font-size:40px;text-align:center;margin-bottom:8px">🎬</div><div style="font-weight:600;font-size:14px">实验记录本使用</div><div style="color:#999;font-size:12px;margin-top:4px">00:06:56</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 个人信息 -->
       <div class="page" id="pageProfile">
         <div class="card">
           <div class="card-title">基本资料</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
             <div><div class="form-group"><label>用户名</label><div id="profileUsername" style="padding:8px 0;color:#333">-</div></div></div>
             <div><div class="form-group"><label>姓名</label><div id="profileNicknameDisplay" style="padding:8px 0;color:#333">-</div></div></div>
-            <div><div class="form-group"><label>所属部门</label><input type="text" id="profileDept" value="潘普洛纳"></div></div>
+            <div><div class="form-group"><label>所属部门</label><input type="text" id="profileDept"></div></div>
             <div><div class="form-group"><label>职务</label><input type="text" id="profileTitle" placeholder="请输入职务"></div></div>
             <div><div class="form-group"><label>邮箱地址</label><input type="email" id="profileEmail" placeholder="请输入邮箱"></div></div>
             <div><div class="form-group"><label>联系电话</label><input type="text" id="profilePhone" placeholder="请输入电话"></div></div>
@@ -454,13 +371,10 @@ tr:hover td{background:#f8faff}
         </div>
       </div>
 
-      <!-- ==== 用户管理 ==== -->
+      <!-- 用户管理 -->
       <div class="page" id="pageUsers">
         <div class="card">
-          <div class="card-title">
-            <span>用户列表</span>
-            <button class="btn btn-primary" onclick="showUserForm()">+ 添加用户</button>
-          </div>
+          <div class="card-title"><span>用户列表</span><button class="btn btn-primary" onclick="showUserForm()">+ 添加用户</button></div>
           <table><thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>角色</th></tr></thead><tbody id="userList"></tbody></table>
         </div>
       </div>
@@ -468,7 +382,53 @@ tr:hover td{background:#f8faff}
   </div>
 </div>
 
-<!-- ==================== 弹窗 ==================== -->
+<!-- 画图板弹窗 -->
+<div class="modal-overlay" id="drawingModal">
+  <div class="modal-box" style="width:820px">
+    <h3>✏️ 实验草图绘制</h3>
+    <div class="draw-toolbar" id="drawToolbar">
+      <button class="dt-btn active" data-tool="pen" onclick="selectDrawTool('pen')" title="画笔">✏️</button>
+      <button class="dt-btn" data-tool="line" onclick="selectDrawTool('line')" title="直线">╱</button>
+      <button class="dt-btn" data-tool="rect" onclick="selectDrawTool('rect')" title="矩形">▭</button>
+      <button class="dt-btn" data-tool="circle" onclick="selectDrawTool('circle')" title="圆形">○</button>
+      <button class="dt-btn" data-tool="arrow" onclick="selectDrawTool('arrow')" title="箭头">→</button>
+      <button class="dt-btn" data-tool="text" onclick="selectDrawTool('text')" title="文字">T</button>
+      <button class="dt-btn" data-tool="eraser" onclick="selectDrawTool('eraser')" title="橡皮">🧹</button>
+      <span class="sep"></span>
+      <button class="dt-btn color-btn" title="颜色"><span class="color-swatch" id="drawColorSwatch" style="background:#333"></span><input type="color" id="drawColor" value="#333333" onchange="updateDrawColor(this.value)"></button>
+      <div class="size-slider"><span>粗细</span><input type="range" id="drawSize" min="1" max="20" value="3"><span id="drawSizeLabel">3</span></div>
+      <span class="sep"></span>
+      <button class="dt-btn" onclick="undoDraw()" title="撤销">↩️</button>
+      <button class="dt-btn" onclick="redoDraw()" title="重做">↪️</button>
+      <button class="dt-btn" onclick="clearDraw()" title="清空">🗑️</button>
+    </div>
+    <div class="draw-canvas-wrap">
+      <canvas id="drawCanvas"></canvas>
+    </div>
+    <div class="draw-status">
+      <span id="drawStatus">画布就绪</span>
+      <span>拖拽绘制 | 滚轮缩放 (Ctrl+滚轮)</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeDrawing()">取消</button>
+      <button class="btn btn-primary" onclick="saveDrawing()">✅ 保存到实验</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分子结构编辑器弹窗 (JSME) -->
+<div class="modal-overlay" id="jsmeModal">
+  <div class="modal-box" style="width:600px">
+    <h3>🧬 分子结构编辑器</h3>
+    <iframe id="jsmeFrame" src="/jsme-editor.html" style="width:100%;height:430px;border:none;border-radius:6px;background:#fff" sandbox="allow-scripts allow-same-origin"></iframe>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeJsme()">取消</button>
+      <button class="btn btn-primary" onclick="confirmJsmeSmiles()">✅ 确认结构</button>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗 -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-box" id="modalBox">
     <h3 id="modalTitle">标题</h3>
@@ -477,716 +437,663 @@ tr:hover td{background:#f8faff}
   </div>
 </div>
 
+<script src="/lib/frappe-gantt.umd.js"></script>
+<script src="/lib/smiles-drawer.min.js"></script>
 <script>
-// ============== 登录页交互 ==============
-function toggleLang(el) {
-  el.querySelector('.lang-dropdown').classList.toggle('show');
+// ============== 登录交互 ==============
+function toggleLang(el){el.querySelector('.lang-dropdown').classList.toggle('show')}
+function setLang(lang){
+  const items=document.querySelectorAll('.lang-dropdown li');
+  items.forEach(i=>i.querySelector('.radio-ico').classList.remove('active'));
+  if(lang==='EN'){items[0].querySelector('.radio-ico').classList.add('active');document.getElementById('langLabel').textContent='EN'}
+  else{items[1].querySelector('.radio-ico').classList.add('active');document.getElementById('langLabel').textContent='ZH'}
+  document.querySelector('.lang-dropdown').classList.remove('show')
 }
-function setLang(lang) {
-  const items = document.querySelectorAll('.lang-dropdown li');
-  items.forEach(i => i.querySelector('.radio-ico').classList.remove('active'));
-  if(lang==='EN'){ items[0].querySelector('.radio-ico').classList.add('active'); document.getElementById('langLabel').textContent='EN'; }
-  else{ items[1].querySelector('.radio-ico').classList.add('active'); document.getElementById('langLabel').textContent='ZH'; }
-  document.querySelector('.lang-dropdown').classList.remove('show');
+function togglePwd(){
+  const el=document.querySelector('.visible-pwd'),inp=document.getElementById('loginPass');
+  inp.type=inp.type==='password'?'text':'password';el.classList.toggle('hide')
 }
-function togglePwd() {
-  const el = document.querySelector('.visible-pwd');
-  const inp = document.getElementById('loginPass');
-  if(inp.type==='password'){ inp.type='text'; el.classList.add('hide'); }
-  else{ inp.type='password'; el.classList.remove('hide'); }
-}
-// Input focus/blur
-['userPart','pwdPart'].forEach(id => {
-  const part = document.getElementById(id);
-  const inp = part.querySelector('input');
-  inp.addEventListener('focus', () => part.classList.add('active'));
-  inp.addEventListener('blur', () => part.classList.remove('active'));
+['userPart','pwdPart'].forEach(id=>{
+  const part=document.getElementById(id),inp=part.querySelector('input');
+  inp.addEventListener('focus',()=>part.classList.add('active'));
+  inp.addEventListener('blur',()=>part.classList.remove('active'))
 });
-// 点击遮罩关闭语言下拉
- document.addEventListener('click', function(e) {
-  if(!e.target.closest('.lang-box')) document.querySelectorAll('.lang-dropdown').forEach(d=>d.classList.remove('show'));
-});
-// ============== 状态管理 ==============
-let state = { user: null, projects: [], tasks: [], experiments: [], users: [], currentProjectId: null, currentExpId: null };
+document.addEventListener('click',function(e){if(!e.target.closest('.lang-box'))document.querySelectorAll('.lang-dropdown').forEach(d=>d.classList.remove('show'))});
 
-const API = {
-  async get(url){ const r=await fetch(url,{headers:{'x-auth-token':localStorage.token}}); if(r.status===401){logout();return null} return r.json(); },
-  async post(url,data){ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-auth-token':localStorage.token},body:JSON.stringify(data)}); return r.json(); },
-  async put(url,data){ const r=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json','x-auth-token':localStorage.token},body:JSON.stringify(data)}); return r.json(); },
-  async del(url){ const r=await fetch(url,{method:'DELETE',headers:{'x-auth-token':localStorage.token}}); return r.json(); }
+// ============== 状态管理 ==============
+let state={user:null,projects:[],tasks:[],experiments:[],users:[],currentProjectId:null,currentExpId:null};
+const API={
+  async get(url){const r=await fetch(url,{headers:{'x-auth-token':localStorage.token}});if(r.status===401){logout();return null}return r.json()},
+  async post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-auth-token':localStorage.token},body:JSON.stringify(data)});return r.json()},
+  async put(url,data){const r=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json','x-auth-token':localStorage.token},body:JSON.stringify(data)});return r.json()},
+  async del(url){const r=await fetch(url,{method:'DELETE',headers:{'x-auth-token':localStorage.token}});return r.json()},
+  async upload(url,formData){const r=await fetch(url,{method:'POST',headers:{'x-auth-token':localStorage.token},body:formData});return r.json()}
 };
 
 // ============== 登录/登出 ==============
-async function doLogin() {
-  const username = document.getElementById('loginUser').value.trim();
-  const password = document.getElementById('loginPass').value;
-  document.getElementById('loginError').textContent = '';
-  if(!username||!password){ document.getElementById('loginError').textContent='请输入账号和密码'; return; }
-  const res = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
-  if(!res.ok){ const d=await res.json(); document.getElementById('loginError').textContent=d.error||'登录失败'; return; }
-  const data = await res.json();
-  localStorage.token = data.data.user.id;
-  state.user = data.data.user;
+async function doLogin(){
+  const u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;
+  document.getElementById('loginError').textContent='';
+  if(!u||!p){document.getElementById('loginError').textContent='请输入账号和密码';return}
+  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+  if(!r.ok){const d=await r.json();document.getElementById('loginError').textContent=d.error||'登录失败';return}
+  const d=await r.json();
+  localStorage.token=d.data.user.id;state.user=d.data.user;
   document.getElementById('loginPage').style.display='none';
   document.getElementById('appPage').style.display='flex';
-  document.getElementById('userName').textContent = data.data.user.nickname;
-  document.getElementById('userAvatar').textContent = data.data.user.nickname.charAt(0);
-  setMessageCount();
-  await loadDashboard();
+  document.getElementById('userName').textContent=d.data.user.nickname;
+  document.getElementById('userAvatar').textContent=d.data.user.nickname.charAt(0);
+  setMessageCount();loadDashboard()
 }
-
-function logout() {
-  localStorage.removeItem('token');
-  document.getElementById('appPage').style.display='none';
-  document.getElementById('loginPage').style.display='flex';
-}
+function logout(){localStorage.removeItem('token');document.getElementById('appPage').style.display='none';document.getElementById('loginPage').style.display='flex'}
 
 // ============== 页面切换 ==============
-function switchPage(page, el) {
+function switchPage(page,el){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active'));
-  document.getElementById('page'+page.charAt(0).toUpperCase()+page.slice(1)).classList.add('active');
-  if(el) el.classList.add('active');
-  if(page==='dashboard') loadDashboard();
-  if(page==='projects') loadProjects();
-  if(page==='experiments') loadExperiments();
-  if(page==='users') loadUsers();
-  if(page==='profile') loadProfile();
-  if(page==='messages') loadMessages();
-  if(page==='schedule') loadSchedule();
-  if(page==='todo') loadActivityLogs();
+  const pid='page'+page.charAt(0).toUpperCase()+page.slice(1);
+  const pg=document.getElementById(pid);if(pg)pg.classList.add('active');
+  if(el)el.classList.add('active');
+  if(page==='dashboard')loadDashboard();
+  if(page==='projects')loadProjects();
+  if(page==='experiments')loadExperiments();
+  if(page==='users')loadUsers();
+  if(page==='profile')loadProfile();
+  if(page==='messages')loadMessages();
+  if(page==='schedule')loadSchedule();
+  if(page==='todo')loadActivityLogs();
 }
 
 // ============== 仪表盘 ==============
-async function loadDashboard() {
-  const d = await API.get('/api/dashboard');
-  if(!d) return;
-  document.getElementById('statProjects').textContent = d.projectCount;
-  document.getElementById('statActiveProjects').textContent = d.activeProjects;
-  document.getElementById('statTasks').textContent = d.taskCount;
-  document.getElementById('statExperiments').textContent = d.experimentCount;
-  document.getElementById('statSigned').textContent = d.signedExperiments || 0;
-  const projects = await API.get('/api/projects');
-  if(!projects) return;
-  document.getElementById('recentProjects').innerHTML = projects.slice(0,5).map(p => `<tr><td><a href="javascript:void(0)" onclick="showProjectDetail(${p.id})" style="color:#1388ff;text-decoration:none">${esc(p.name)}</a></td><td>${esc(p.code||'-')}</td><td><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></td><td>${esc(p.manager)}</td><td>${esc(p.deadline||'-')}</td></tr>`).join('');
-  // Also load recent activity for the todo section tab
-  const logs = await API.get('/api/activity-logs?limit=5') || [];
-  const recentLogs = document.getElementById('recentLogs');
-  if(recentLogs) {
-    recentLogs.innerHTML = logs.length ? logs.map(l => `<tr><td style="color:#999;font-size:12px">${l.time}</td><td><span class="badge badge-blue" style="font-size:11px">${esc(l.app)}</span></td><td>${esc(l.user)}</td><td>${esc(l.content)}</td></tr>`).join('') : '<tr><td colspan="4"><div class="empty-state">暂无操作记录</div></td></tr>';
-  }
+async function loadDashboard(){
+  const d=await API.get('/api/dashboard');if(!d)return;
+  document.getElementById('statProjects').textContent=d.projectCount;
+  document.getElementById('statActiveProjects').textContent=d.activeProjects;
+  document.getElementById('statTasks').textContent=d.taskCount;
+  document.getElementById('statExperiments').textContent=d.experimentCount;
+  document.getElementById('statSigned').textContent=d.signedExperiments||0;
+  const ps=await API.get('/api/projects');if(!ps)return;
+  document.getElementById('recentProjects').innerHTML=ps.slice(0,5).map(p=>`<tr><td><a href="javascript:void(0)" onclick="showProjectDetail(${p.id})" style="color:#1388ff;text-decoration:none">${esc(p.name)}</a></td><td>${esc(p.code||'-')}</td><td><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></td><td>${esc(p.manager)}</td><td>${esc(p.deadline||'-')}</td></tr>`).join('');
+  const logs=await API.get('/api/activity-logs?limit=5')||[];
+  const rl=document.getElementById('recentLogs');
+  if(rl)rl.innerHTML=logs.length?logs.map(l=>`<tr><td style="color:#999;font-size:12px">${l.time}</td><td><span class="badge badge-blue" style="font-size:11px">${esc(l.app)}</span></td><td>${esc(l.user)}</td><td>${esc(l.content)}</td></tr>`).join(''):'<tr><td colspan="4"><div class="empty-state">暂无操作记录</div></td></tr>'
 }
 
 // ============== 项目管理 ==============
-async function loadProjects() {
-  state.projects = await API.get('/api/projects') || [];
-  renderProjects();
+async function loadProjects(){state.projects=await API.get('/api/projects')||[];renderProjects()}
+function renderProjects(){
+  const q=(document.getElementById('projectSearch').value||'').toLowerCase();
+  const list=state.projects.filter(p=>p.name.toLowerCase().includes(q));
+  document.getElementById('projectList').innerHTML=list.length?list.map(p=>`<tr><td><a href="javascript:void(0)" onclick="showProjectDetail(${p.id})" style="color:#1388ff;text-decoration:none;font-weight:500">${esc(p.name)}</a></td><td>${esc(p.code||'-')}</td><td>${esc(p.manager)}</td><td><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></td><td>${esc(p.createdAt)}</td><td>${esc(p.deadline||'-')}</td><td><div class="btn-group"><button class="btn btn-sm btn-outline" onclick="showProjectDetail(${p.id})">查看</button><button class="btn btn-sm btn-outline" onclick="editProject(${p.id})">编辑</button><button class="btn btn-sm btn-danger" onclick="delProject(${p.id})">删除</button></div></td></tr>`).join(''):'<tr><td colspan="7"><div class="empty-state">暂无项目</div></td></tr>'
 }
-
-function renderProjects() {
-  const q = (document.getElementById('projectSearch').value||'').toLowerCase();
-  const list = state.projects.filter(p => p.name.toLowerCase().includes(q));
-  document.getElementById('projectList').innerHTML = list.length ? list.map(p => `
-    <tr>
-      <td><a href="javascript:void(0)" onclick="showProjectDetail(${p.id})" style="color:#1388ff;text-decoration:none;font-weight:500">${esc(p.name)}</a></td>
-      <td>${esc(p.code||'-')}</td>
-      <td>${esc(p.manager)}</td>
-      <td><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></td>
-      <td>${esc(p.createdAt)}</td>
-      <td>${esc(p.deadline||'-')}</td>
-      <td><div class="btn-group">
-        <button class="btn btn-sm btn-outline" onclick="showProjectDetail(${p.id})">查看</button>
-        <button class="btn btn-sm btn-outline" onclick="editProject(${p.id})">编辑</button>
-        <button class="btn btn-sm btn-danger" onclick="delProject(${p.id})">删除</button>
-      </div></td>
-    </tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">暂无项目</div></td></tr>';
+function showProjectForm(data){
+  const edit=!!data;
+  document.getElementById('modalTitle').textContent=edit?'编辑项目':'新建项目';
+  document.getElementById('modalBody').innerHTML=`<div class="form-group"><label>项目名称 *</label><input id="f_pName" value="${esc(data?.name||'')}"></div><div class="form-row"><div class="form-group"><label>项目编号</label><input id="f_pCode" value="${esc(data?.code||'')}"></div><div class="form-group"><label>截止日期</label><input id="f_pDeadline" type="date" value="${data?.deadline||''}"></div></div><div class="form-group"><label>描述</label><textarea id="f_pDesc" rows="3">${esc(data?.description||'')}</textarea></div>`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="${edit?'updateProject('+data.id+')':'createProject()'}">${edit?'保存':'创建'}</button>`;
+  openModal()
 }
+async function createProject(){const n=document.getElementById('f_pName').value.trim();if(!n){alert('项目名不能为空');return}await API.post('/api/projects',{name:n,code:document.getElementById('f_pCode').value,description:document.getElementById('f_pDesc').value,deadline:document.getElementById('f_pDeadline').value});closeModal();loadProjects()}
+function editProject(id){const p=state.projects.find(x=>x.id===id);if(p)showProjectForm(p)}
+async function updateProject(id){const n=document.getElementById('f_pName').value.trim();if(!n){alert('项目名不能为空');return}await API.put('/api/projects/'+id,{name:n,code:document.getElementById('f_pCode').value,description:document.getElementById('f_pDesc').value,deadline:document.getElementById('f_pDeadline').value});closeModal();loadProjects()}
+async function delProject(id){if(!confirm('确定删除该项目及其所有任务和实验记录？'))return;await API.del('/api/projects/'+id);loadProjects()}
 
-function showProjectForm(data) {
-  const edit = !!data;
-  document.getElementById('modalTitle').textContent = edit?'编辑项目':'新建项目';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>项目名称 *</label><input id="f_pName" value="${esc(data?.name||'')}"></div>
-    <div class="form-row">
-      <div class="form-group"><label>项目编号</label><input id="f_pCode" value="${esc(data?.code||'')}"></div>
-      <div class="form-group"><label>截止日期</label><input id="f_pDeadline" type="date" value="${data?.deadline||''}"></div>
-    </div>
-    <div class="form-group"><label>描述</label><textarea id="f_pDesc" rows="3">${esc(data?.description||'')}</textarea></div>
-  `;
-  document.getElementById('modalActions').innerHTML = `
-    <button class="btn btn-outline" onclick="closeModal()">取消</button>
-    <button class="btn btn-primary" onclick="${edit?`updateProject(${data.id})`:'createProject()'}">${edit?'保存':'创建'}</button>
-  `;
-  document.getElementById('modalOverlay').classList.add('show');
+// ============== 项目详情 + 甘特图 ==============
+async function showProjectDetail(id){
+  state.currentProjectId=id;
+  switchPage('projectDetail',document.querySelector('.menu-item[data-page="projects"]'));
+  const p=await API.get('/api/projects/'+id);if(!p)return;
+  document.getElementById('projectDetailTitle').textContent=p.name;
+  document.getElementById('projectDetailInfo').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:15px"><div><strong>编号</strong><br>${esc(p.code||'-')}</div><div><strong>状态</strong><br><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></div><div><strong>负责人</strong><br>${esc(p.manager)}</div><div><strong>创建日期</strong><br>${esc(p.createdAt)}</div><div><strong>截止日期</strong><br>${esc(p.deadline||'-')}</div></div>${p.description?`<div><strong>描述</strong><p style="color:#666;margin-top:4px">${esc(p.description)}</p></div>`:''}`;
+  const tasks=await API.get('/api/projects/'+id+'/tasks')||[];state.tasks=tasks;renderTasks();
+  const exps=state.experiments.filter(e=>e.projectId===id);
+  document.getElementById('projectExpList').innerHTML=exps.length?exps.map(e=>`<tr><td><a href="javascript:void(0)" onclick="showExpDetail(${e.id})" style="color:#1388ff">${esc(e.title)}</a></td><td><span class="badge ${e.status==='已签批'?'badge-green':e.status==='已提交'?'badge-orange':'badge-gray'}">${esc(e.status)}</span></td><td>${esc(e.createdBy)}</td><td>${esc(e.createdAt)}</td><td><button class="btn btn-sm btn-outline" onclick="showExpDetail(${e.id})">查看</button></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty-state">暂无关联实验</div></td></tr>';
+  renderGantt(tasks,p)
 }
-
-async function createProject() {
-  const name = document.getElementById('f_pName').value.trim();
-  if(!name){ alert('项目名不能为空'); return; }
-  await API.post('/api/projects',{name,code:document.getElementById('f_pCode').value,description:document.getElementById('f_pDesc').value,deadline:document.getElementById('f_pDeadline').value});
-  closeModal(); loadProjects();
+function renderGantt(tasks,project){
+  const el=document.getElementById('ganttChart');el.innerHTML='';
+  if(!tasks||tasks.length===0){el.innerHTML='<div class="empty-state">暂无任务，创建任务后将显示甘特图</div>';return}
+  const today=new Date();
+  const startDate=project.createdAt||today.toISOString().split('T')[0];
+  const endDate=project.deadline||new Date(today.getTime()+30*86400000).toISOString().split('T')[0];
+  const ganttTasks=tasks.map(t=>{
+    let s=t.createdAt||startDate;
+    let e=t.deadline||s;
+    if(e<=s){const d=new Date(s);d.setDate(d.getDate()+14);e=d.toISOString().split('T')[0]}
+    if(e<startDate)e=startDate;
+    if(s>endDate)s=startDate;
+    return{id:String(t.id),name:t.name,start:s,end:e,progress:t.progress/100,
+      custom_class:t.status==='已完成'?'bar-green':t.status==='进行中'?'bar-blue':'bar-gray'}
+  });
+  try{
+    el.style.cssText='border-radius:8px;overflow:hidden';
+    new Gantt(el,ganttTasks,{
+      view_modes:['Quarter Day','Half Day','Day','Week','Month'],
+      date_format:'YYYY-MM-DD',
+      bar_height:28,
+      padding:18,
+      on_click:function(t){},
+      on_date_change:function(t,s,e){},
+      on_progress_change:function(t,p){},
+      on_view_change:function(m){},
+      language:'zh'
+    });
+  }catch(e){el.innerHTML='<div class="empty-state">甘特图加载中...</div>'}
 }
-
-async function editProject(id) {
-  const p = state.projects.find(x=>x.id===id);
-  if(p) showProjectForm(p);
+function showProjectsPage(){switchPage('projects',document.querySelector('.menu-item[data-page="projects"]'))}
+function renderTasks(){
+  document.getElementById('taskList').innerHTML=state.tasks.length?state.tasks.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.assignee)}</td><td><span class="badge ${t.priority==='高'?'badge-red':t.priority==='中'?'badge-orange':'badge-blue'}">${esc(t.priority)}</span></td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar"><div class="fill ${t.progress>=100?'green':t.progress>0?'orange':''}" style="width:${t.progress}%"></div></div><span style="font-size:12px;color:#888">${t.progress}%</span></div></td><td><span class="badge ${t.status==='已完成'?'badge-green':t.status==='进行中'?'badge-blue':'badge-gray'}">${esc(t.status)}</span></td><td>${esc(t.deadline||'-')}</td><td><div class="btn-group"><button class="btn btn-sm btn-outline" onclick="editTask(${t.id})">编辑</button><button class="btn btn-sm btn-danger" onclick="delTask(${t.id})">删除</button></div></td></tr>`).join(''):'<tr><td colspan="7"><div class="empty-state">暂无任务</div></td></tr>'
 }
-
-async function updateProject(id) {
-  const name = document.getElementById('f_pName').value.trim();
-  if(!name){ alert('项目名不能为空'); return; }
-  await API.put(`/api/projects/${id}`,{name,code:document.getElementById('f_pCode').value,description:document.getElementById('f_pDesc').value,deadline:document.getElementById('f_pDeadline').value});
-  closeModal(); loadProjects();
+function showTaskForm(data){
+  const edit=!!data;
+  document.getElementById('modalTitle').textContent=edit?'编辑任务':'新建任务';
+  document.getElementById('modalBody').innerHTML=`<div class="form-group"><label>任务名称 *</label><input id="f_tName" value="${esc(data?.name||'')}"></div><div class="form-row"><div class="form-group"><label>负责人</label><input id="f_tAssignee" value="${esc(data?.assignee||state.user.nickname)}"></div><div class="form-group"><label>优先级</label><select id="f_tPriority"><option ${data?.priority==='高'?'selected':''}>高</option><option ${(!data||data.priority==='中')?'selected':''}>中</option><option ${data?.priority==='低'?'selected':''}>低</option></select></div></div><div class="form-row"><div class="form-group"><label>截止日期</label><input id="f_tDeadline" type="date" value="${data?.deadline||''}"></div><div class="form-group"><label>进度 %</label><input id="f_tProgress" type="number" min="0" max="100" value="${data?.progress||0}"></div></div>`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="${edit?'updateTask('+data.id+')':'createTask()'}">${edit?'保存':'创建'}</button>`;
+  openModal()
 }
-
-async function delProject(id) {
-  if(!confirm('确定删除该项目及其所有任务和实验记录？')) return;
-  await API.del(`/api/projects/${id}`);
-  loadProjects();
-}
-
-// ============== 项目详情 ==============
-async function showProjectDetail(id) {
-  state.currentProjectId = id;
-  switchPage('projectDetail', document.querySelector('.menu-item[data-page="projects"]'));
-  const p = await API.get(`/api/projects/${id}`);
-  if(!p) return;
-  document.getElementById('projectDetailTitle').textContent = p.name;
-  document.getElementById('projectDetailInfo').innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:15px">
-      <div><strong>编号</strong><br>${esc(p.code||'-')}</div>
-      <div><strong>状态</strong><br><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></div>
-      <div><strong>负责人</strong><br>${esc(p.manager)}</div>
-      <div><strong>创建日期</strong><br>${esc(p.createdAt)}</div>
-      <div><strong>截止日期</strong><br>${esc(p.deadline||'-')}</div>
-    </div>
-    ${p.description?`<div><strong>描述</strong><p style="color:#666;margin-top:4px">${esc(p.description)}</p></div>`:''}
-  `;
-  const tasks = await API.get(`/api/projects/${id}/tasks`) || [];
-  state.tasks = tasks;
-  renderTasks();
-  const exps = state.experiments.filter(e => e.projectId === id);
-  document.getElementById('projectExpList').innerHTML = exps.length ? exps.map(e => `
-    <tr><td><a href="javascript:void(0)" onclick="showExpDetail(${e.id})" style="color:#1388ff">${esc(e.title)}</a></td>
-    <td><span class="badge ${e.status==='已完成'?'badge-green':e.status==='草稿'?'badge-gray':'badge-blue'}">${esc(e.status)}</span></td>
-    <td>${esc(e.createdBy)}</td><td>${esc(e.createdAt)}</td>
-    <td><button class="btn btn-sm btn-outline" onclick="showExpDetail(${e.id})">查看</button></td></tr>
-  `).join('') : '<tr><td colspan="5"><div class="empty-state">暂无关联实验</div></td></tr>';
-}
-
-function showProjectsPage() { switchPage('projects', document.querySelector('.menu-item[data-page="projects"]')); }
-
-function renderTasks() {
-  document.getElementById('taskList').innerHTML = state.tasks.length ? state.tasks.map(t => `
-    <tr>
-      <td>${esc(t.name)}</td>
-      <td>${esc(t.assignee)}</td>
-      <td><span class="badge ${t.priority==='高'?'badge-red':t.priority==='中'?'badge-orange':'badge-blue'}">${esc(t.priority)}</span></td>
-      <td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar"><div class="fill ${t.progress>=100?'green':t.progress>0?'orange':''}" style="width:${t.progress}%"></div></div><span style="font-size:12px;color:#888">${t.progress}%</span></div></td>
-      <td><span class="badge ${t.status==='已完成'?'badge-green':t.status==='进行中'?'badge-blue':'badge-gray'}">${esc(t.status)}</span></td>
-      <td>${esc(t.deadline||'-')}</td>
-      <td><div class="btn-group">
-        <button class="btn btn-sm btn-outline" onclick="editTask(${t.id})">编辑</button>
-        <button class="btn btn-sm btn-danger" onclick="delTask(${t.id})">删除</button>
-      </div></td>
-    </tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">暂无任务</div></td></tr>';
-}
-
-function showTaskForm(data) {
-  const edit = !!data;
-  document.getElementById('modalTitle').textContent = edit?'编辑任务':'新建任务';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>任务名称 *</label><input id="f_tName" value="${esc(data?.name||'')}"></div>
-    <div class="form-row">
-      <div class="form-group"><label>负责人</label><input id="f_tAssignee" value="${esc(data?.assignee||state.user.nickname)}"></div>
-      <div class="form-group"><label>优先级</label><select id="f_tPriority"><option ${data?.priority==='高'?'selected':''}>高</option><option ${(!data||data.priority==='中')?'selected':''}>中</option><option ${data?.priority==='低'?'selected':''}>低</option></select></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>截止日期</label><input id="f_tDeadline" type="date" value="${data?.deadline||''}"></div>
-      <div class="form-group"><label>进度 %</label><input id="f_tProgress" type="number" min="0" max="100" value="${data?.progress||0}"></div>
-    </div>
-  `;
-  document.getElementById('modalActions').innerHTML = `
-    <button class="btn btn-outline" onclick="closeModal()">取消</button>
-    <button class="btn btn-primary" onclick="${edit?`updateTask(${data.id})`:'createTask()'}">${edit?'保存':'创建'}</button>
-  `;
-  document.getElementById('modalOverlay').classList.add('show');
-}
-
-async function createTask() {
-  const name = document.getElementById('f_tName').value.trim();
-  if(!name){ alert('任务名不能为空'); return; }
-  await API.post('/api/tasks',{projectId:state.currentProjectId,name,assignee:document.getElementById('f_tAssignee').value,priority:document.getElementById('f_tPriority').value,deadline:document.getElementById('f_tDeadline').value,progress:parseInt(document.getElementById('f_tProgress').value)||0});
-  closeModal(); 
-  const tasks = await API.get(`/api/projects/${state.currentProjectId}/tasks`) || [];
-  state.tasks = tasks; renderTasks();
-}
-
-async function editTask(id) {
-  const t = state.tasks.find(x=>x.id===id);
-  if(t) showTaskForm(t);
-}
-
-async function updateTask(id) {
-  const name = document.getElementById('f_tName').value.trim();
-  if(!name){ alert('任务名不能为空'); return; }
-  await API.put(`/api/tasks/${id}`,{name,assignee:document.getElementById('f_tAssignee').value,priority:document.getElementById('f_tPriority').value,deadline:document.getElementById('f_tDeadline').value,progress:parseInt(document.getElementById('f_tProgress').value)||0});
-  closeModal();
-  const tasks = await API.get(`/api/projects/${state.currentProjectId}/tasks`) || [];
-  state.tasks = tasks; renderTasks();
-}
-
-async function delTask(id) {
-  if(!confirm('确定删除该任务？')) return;
-  await API.del(`/api/tasks/${id}`);
-  const tasks = await API.get(`/api/projects/${state.currentProjectId}/tasks`) || [];
-  state.tasks = tasks; renderTasks();
-}
+async function createTask(){const n=document.getElementById('f_tName').value.trim();if(!n){alert('任务名不能为空');return}await API.post('/api/tasks',{projectId:state.currentProjectId,name:n,assignee:document.getElementById('f_tAssignee').value,priority:document.getElementById('f_tPriority').value,deadline:document.getElementById('f_tDeadline').value,progress:parseInt(document.getElementById('f_tProgress').value)||0});closeModal();const ts=await API.get('/api/projects/'+state.currentProjectId+'/tasks')||[];state.tasks=ts;renderTasks()}
+function editTask(id){const t=state.tasks.find(x=>x.id===id);if(t)showTaskForm(t)}
+async function updateTask(id){const n=document.getElementById('f_tName').value.trim();if(!n){alert('任务名不能为空');return}await API.put('/api/tasks/'+id,{name:n,assignee:document.getElementById('f_tAssignee').value,priority:document.getElementById('f_tPriority').value,deadline:document.getElementById('f_tDeadline').value,progress:parseInt(document.getElementById('f_tProgress').value)||0});closeModal();const ts=await API.get('/api/projects/'+state.currentProjectId+'/tasks')||[];state.tasks=ts;renderTasks()}
+async function delTask(id){if(!confirm('确定删除该任务？'))return;await API.del('/api/tasks/'+id);const ts=await API.get('/api/projects/'+state.currentProjectId+'/tasks')||[];state.tasks=ts;renderTasks()}
 
 // ============== 实验记录本 ==============
-async function loadExperiments() {
-  state.experiments = await API.get('/api/experiments') || [];
-  renderExperiments();
+async function loadExperiments(){state.experiments=await API.get('/api/experiments')||[];renderExperiments()}
+const EXP_BADGE={'草稿':'badge-gray','已提交':'badge-orange','已签批':'badge-green'};
+function renderExperiments(){
+  const q=(document.getElementById('expSearch').value||'').toLowerCase();
+  const list=state.experiments.filter(e=>e.title.toLowerCase().includes(q));
+  const pmap={};state.projects.forEach(p=>pmap[p.id]=p.name);
+  document.getElementById('expList').innerHTML=list.length?list.map(e=>{
+    const locked=e.status==='已提交'||e.status==='已签批';
+    return `<tr><td><a href="javascript:void(0)" onclick="showExpDetail(${e.id})" style="color:#1388ff;text-decoration:none;font-weight:500">${esc(e.title)}${locked?'🔒':''}</a></td><td>${esc(pmap[e.projectId]||'-')}</td><td><span class="badge ${EXP_BADGE[e.status]||'badge-gray'}">${esc(e.status)}</span></td><td>${esc(e.createdBy)}</td><td>${esc(e.updatedAt||e.createdAt)}</td><td><div class="btn-group"><button class="btn btn-sm btn-outline" onclick="showExpDetail(${e.id})">查看</button>${locked?'<span class="badge badge-gray">🔒</span>':`<button class="btn btn-sm btn-outline" onclick="editExperimentById(${e.id})">编辑</button>`}${!locked?`<button class="btn btn-sm btn-danger" onclick="delExp(${e.id})">删除</button>`:''}</div></td></tr>`
+  }).join(''):'<tr><td colspan="6"><div class="empty-state">暂无实验记录</div></td></tr>'
 }
 
-function renderExperiments() {
-  const q = (document.getElementById('expSearch').value||'').toLowerCase();
-  const list = state.experiments.filter(e => e.title.toLowerCase().includes(q));
-  const projMap = {};
-  state.projects.forEach(p => projMap[p.id] = p.name);
-  const badgeMap = {'草稿':'badge-gray','已提交':'badge-orange','已签批':'badge-green'};
-  document.getElementById('expList').innerHTML = list.length ? list.map(e => {
-    const locked = e.status === '已提交' || e.status === '已签批';
-    return `<tr>
-      <td><a href="javascript:void(0)" onclick="showExpDetail(${e.id})" style="color:#1388ff;text-decoration:none;font-weight:500">${esc(e.title)} ${locked?'🔒':''}</a></td>
-      <td>${esc(projMap[e.projectId]||'-')}</td>
-      <td><span class="badge ${badgeMap[e.status]||'badge-gray'}">${esc(e.status)}</span></td>
-      <td>${esc(e.createdBy)}</td>
-      <td>${esc(e.updatedAt||e.createdAt)}</td>
-      <td><div class="btn-group">
-        <button class="btn btn-sm btn-outline" onclick="showExpDetail(${e.id})">查看</button>
-        ${locked?'<span class="badge badge-gray">🔒 已锁定</span>':`<button class="btn btn-sm btn-outline" onclick="editExperimentById(${e.id})">编辑</button>`}
-        ${!locked?`<button class="btn btn-sm btn-danger" onclick="delExp(${e.id})">删除</button>`:''}
-      </div></td>
-    </tr>`;
-  }).join('') : '<tr><td colspan="6"><div class="empty-state">暂无实验记录</div></td></tr>';
+async function delExp(id){
+  const e=state.experiments.find(x=>x.id===id);
+  if(e&&(e.status==='已提交'||e.status==='已签批')){alert('已提交或已签批的实验记录不可删除（FDA数据完整性要求）');return}
+  if(!confirm('确定删除该实验记录？'))return;const r=await API.del('/api/experiments/'+id);if(r&&r.error){alert(r.error);return}loadExperiments()
 }
 
-function showExpForm(data) {
-  const edit = !!data;
-  const isLocked = data && (data.status === '已提交' || data.status === '已签批');
-  document.getElementById('modalTitle').textContent = edit?'编辑实验记录':'新建实验记录';
-  const projOpts = state.projects.map(p => `<option value="${p.id}" ${data?.projectId===p.id||(!data&&p.id===state.currentProjectId)?'selected':''}>${esc(p.name)}</option>`).join('');
-  let statusInfo = '';
-  if(isLocked) {
-    statusInfo = `<div style="background:#fde8e8;color:#e74c3c;padding:10px;border-radius:4px;margin-bottom:14px;font-size:13px">🔒 此实验记录已"${data.status}"，根据FDA数据完整性要求（ALCOA原则），内容不可修改</div>`;
+// ============== 画图板引擎 ==============
+let drawState={canvas:null,ctx:null,tool:'pen',color:'#333333',size:3,isDown:false,lastX:0,lastY:0,history:[],historyIdx:-1,maxHistory:50,textInput:null,fontSize:16};
+
+function initCanvas(canvas){
+  const rect=canvas.parentElement.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr;
+  canvas.height=450*dpr;
+  canvas.style.width=rect.width+'px';
+  canvas.style.height='450px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  drawState.canvas=canvas;drawState.ctx=ctx;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,rect.width,450);
+  // Events
+  const off=(e)=>{e.preventDefault()};
+  canvas.onmousedown=(e)=>{const r=canvas.getBoundingClientRect();startDraw(e.clientX-r.left,e.clientY-r.top,e)};
+  canvas.onmousemove=(e)=>{const r=canvas.getBoundingClientRect();moveDraw(e.clientX-r.left,e.clientY-r.top,e)};
+  canvas.onmouseup=endDraw;canvas.onmouseleave=endDraw;
+  canvas.addEventListener('touchstart',(e)=>{e.preventDefault();const t=e.touches[0];const r=canvas.getBoundingClientRect();startDraw(t.clientX-r.left,t.clientY-r.top,e)},{passive:false});
+  canvas.addEventListener('touchmove',(e)=>{e.preventDefault();const t=e.touches[0];const r=canvas.getBoundingClientRect();moveDraw(t.clientX-r.left,t.clientY-r.top,e)},{passive:false});
+  canvas.addEventListener('touchend',endDraw,{passive:false});
+  canvas.addEventListener('contextmenu',off);
+  saveDrawState()
+}
+
+function startDraw(x,y,e){
+  if(drawState.tool==='text'){placeText(x,y);return}
+  drawState.isDown=true;drawState.lastX=x;drawState.lastY=y;
+  const ctx=drawState.ctx;
+  if(drawState.tool==='eraser'){ctx.globalCompositeOperation='destination-out';ctx.strokeStyle='rgba(0,0,0,1)';ctx.lineWidth=drawState.size*6}
+  else{ctx.globalCompositeOperation='source-over';ctx.strokeStyle=drawState.color;ctx.lineWidth=drawState.size}
+  ctx.beginPath();ctx.moveTo(x,y);
+  document.getElementById('drawStatus').textContent='绘制中...';
+  if(drawState.tool==='pen')ctx.lineWidth=drawState.size;
+}
+function moveDraw(x,y,e){
+  if(!drawState.isDown)return;
+  const ctx=drawState.ctx;
+  if(drawState.tool==='pen'){
+    ctx.lineTo(x,y);ctx.stroke()
+  }else if(drawState.tool==='eraser'){
+    ctx.lineTo(x,y);ctx.stroke()
   }
-  document.getElementById('modalBody').innerHTML = `
-    ${statusInfo}
-    <div class="form-group"><label>标题 *</label><input id="f_eTitle" value="${esc(data?.title||'')}" ${isLocked?'disabled':''}></div>
-    <div class="form-group"><label>所属项目</label><select id="f_eProject" ${isLocked?'disabled':''}>${projOpts}</select></div>
-    <div class="form-group"><label>实验内容 (Markdown格式)</label><textarea id="f_eContent" rows="12" style="font-family:monospace;font-size:13px" ${isLocked?'disabled':''}>${esc(data?.content||'')}</textarea></div>
-    ${data ? `<div class="form-group"><label>当前状态</label><span class="badge ${data.status==='已签批'?'badge-green':data.status==='已提交'?'badge-orange':'badge-gray'}">${esc(data.status)}</span></div>` : ''}
-  `;
-  document.getElementById('modalActions').innerHTML = `
-    <button class="btn btn-outline" onclick="closeModal()">取消</button>
-    ${!isLocked ? `<button class="btn btn-primary" onclick="${edit?`updateExp(${data.id})`:'createExp()'}">${edit?'保存':'创建'}</button>` : ''}
-  `;
-  document.getElementById('modalOverlay').classList.add('show');
+  drawState.lastX=x;drawState.lastY=y
 }
-
-async function createExp() {
-  const title = document.getElementById('f_eTitle').value.trim();
-  if(!title){ alert('标题不能为空'); return; }
-  await API.post('/api/experiments',{projectId:parseInt(document.getElementById('f_eProject').value)||null,title,content:document.getElementById('f_eContent').value});
-  closeModal(); loadExperiments();
-}
-
-async function editExperimentById(id) {
-  const e = state.experiments.find(x=>x.id===id);
-  if(e) showExpForm(e);
-}
-
-async function updateExp(id) {
-  const title = document.getElementById('f_eTitle').value.trim();
-  if(!title){ alert('标题不能为空'); return; }
-  await API.put(`/api/experiments/${id}`,{title,projectId:parseInt(document.getElementById('f_eProject').value)||null,content:document.getElementById('f_eContent').value,status:document.getElementById('f_eStatus')?.value||'草稿'});
-  closeModal(); loadExperiments();
-  if(state.currentExpId===id) showExpDetail(id);
-}
-
-async function delExp(id) {
-  const e = state.experiments.find(x => x.id === id);
-  if(e && (e.status === '已提交' || e.status === '已签批')) {
-    alert('已提交或已签批的实验记录不可删除（FDA数据完整性要求）');
-    return;
+function endDraw(e){
+  if(!drawState.isDown)return;
+  drawState.isDown=false;
+  const ctx=drawState.ctx;ctx.closePath();
+  ctx.globalCompositeOperation='source-over';
+  // For shapes, redraw the original
+  if(drawState.tool!=='pen'&&drawState.tool!=='eraser'){
+    // Redraw by restoring last state
+    if(drawState.history.length>0){
+      const img=new Image();
+      img.onload=()=>{ctx.clearRect(0,0,drawState.canvas.width/drawState.canvas.offsetWidth*drawState.canvas.parentElement.getBoundingClientRect().width||800,450);ctx.drawImage(img,0,0)};
+      img.src=drawState.history[drawState.historyIdx]
+    }
+    const r=drawState.canvas.parentElement.getBoundingClientRect();
+    drawShape(r,drawState.lastX,drawState.lastY,drawState.lastX,drawState.lastY)
   }
-  if(!confirm('确定删除该实验记录？')) return;
-  const res = await API.del(`/api/experiments/${id}`);
-  if(res && res.error){ alert(res.error); return; }
-  loadExperiments();
+  saveDrawState();
+  document.getElementById('drawStatus').textContent='已完成';
+  drawState.canvas.style.cursor='crosshair'
 }
 
-// ============== 实验详情（含FDA合规功能） ==============
-const STATUS_MAP = {
-  '草稿': 'badge-gray',
-  '已提交': 'badge-orange',
-  '已签批': 'badge-green'
-};
+function drawShape(r,x1,y1,x2,y2){
+  const ctx=drawState.ctx;ctx.save();
+  ctx.globalCompositeOperation='source-over';
+  ctx.strokeStyle=drawState.color;ctx.lineWidth=drawState.size;ctx.lineCap='round';
+  ctx.beginPath();
+  switch(drawState.tool){
+    case 'line':ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();break;
+    case 'rect':ctx.strokeRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));break;
+    case 'circle':{const cx=(x1+x2)/2,cy=(y1+y2)/2,r=Math.sqrt((x2-x1)**2+(y2-y1)**2);ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();break}
+    case 'arrow':{
+      const a=Math.atan2(y2-y1,x2-x1);
+      ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x2,y2);
+      ctx.lineTo(x2-15*Math.cos(a-0.4),y2-15*Math.sin(a-0.4));
+      ctx.lineTo(x2-15*Math.cos(a+0.4),y2-15*Math.sin(a+0.4));
+      ctx.closePath();ctx.fillStyle=drawState.color;ctx.fill();break
+    }
+  }
+  ctx.restore()
+}
 
-async function showExpDetail(id) {
-  state.currentExpId = id;
-  switchPage('expDetail', document.querySelector('.menu-item[data-page="experiments"]'));
-  const e = await API.get(`/api/experiments/${id}`);
-  if(!e) return;
-  const isLocked = e.status === '已提交' || e.status === '已签批';
-  document.getElementById('expDetailTitle').innerHTML = `${esc(e.title)} <span class="badge ${STATUS_MAP[e.status]||'badge-gray'}">${e.status}</span>`;
-  
-  // 内容
-  document.getElementById('expDetailContent').innerHTML = renderMarkdown(e.content || '(无内容)');
-  
+function placeText(x,y){
+  const existing=document.querySelector('.draw-text-input');
+  if(existing)existing.remove();
+  const inp=document.createElement('input');
+  inp.className='draw-text-input';
+  inp.type='text';
+  inp.placeholder='输入文字，回车确认';
+  inp.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;border:1px dashed #1388ff;background:rgba(255,255,255,.9);padding:2px 6px;font-size:'+drawState.fontSize+'px;outline:none;z-index:10;min-width:60px';
+  drawState.canvas.parentElement.appendChild(inp);
+  inp.focus();
+  inp.addEventListener('keydown',function(e2){
+    if(e2.key==='Enter'){
+      const val=this.value.trim();
+      if(val){
+        const ctx=drawState.ctx;
+        ctx.save();
+        ctx.globalCompositeOperation='source-over';
+        ctx.fillStyle=drawState.color;
+        ctx.font=drawState.fontSize+'px -apple-system, sans-serif';
+        ctx.textBaseline='top';
+        val.split('\n').forEach((line,i)=>ctx.fillText(line,x,y+i*drawState.fontSize*1.4));
+        ctx.restore();
+        saveDrawState()
+      }
+      this.remove()
+    }else if(e2.key==='Escape'){this.remove()}
+  });
+  inp.addEventListener('blur',function(){setTimeout(()=>this.remove(),100)})
+}
+
+function selectDrawTool(tool){
+  drawState.tool=tool;
+  document.querySelectorAll('#drawToolbar .dt-btn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));
+  if(tool==='text'){
+    if(drawState.canvas)drawState.canvas.style.cursor='text'
+  }else if(tool==='eraser'){
+    if(drawState.canvas)drawState.canvas.style.cursor='cell'
+  }else{
+    if(drawState.canvas)drawState.canvas.style.cursor='crosshair'
+  }
+  document.getElementById('drawStatus').textContent='工具: '+{pen:'画笔',line:'直线',rect:'矩形',circle:'圆形',arrow:'箭头',text:'文字',eraser:'橡皮'}[tool]
+}
+
+// ============== JSME分子编辑器 ==============
+let jsmePendingSmiles = '';
+
+function openJsmeEditor(){
+  const frame = document.getElementById('jsmeFrame');
+  const currentSmiles = document.getElementById('f_eSmiles').value;
+  const currentMolfile = document.getElementById('f_eMolfile').value;
+  const baseUrl = frame.src.split('?')[0];
+  const params = new URLSearchParams();
+  if(currentSmiles) params.set('smiles', currentSmiles);
+  frame.src = baseUrl + '?' + params.toString();
+  document.getElementById('jsmeModal').classList.add('show');
+  // Send molfile after iframe loads
+  if(currentMolfile) {
+    frame.onload = function() {
+      setTimeout(() => {
+        try { frame.contentWindow.postMessage({type: 'jsme-init', smiles: currentSmiles, molfile: currentMolfile}, '*'); } catch(e){}
+      }, 1000);
+    };
+  }
+}
+
+function closeJsme(){
+  document.getElementById('jsmeModal').classList.remove('show');
+}
+
+function confirmJsmeSmiles(){
+  // Try to get from iframe via postMessage
+  const frame = document.getElementById('jsmeFrame');
+  if(frame && frame.contentWindow) {
+    frame.contentWindow.postMessage({type: 'jsme-get-smiles'}, '*');
+  }
+}
+
+// Listen for SMILES from iframe
+window.addEventListener('message', function(e) {
+  if(e.data && e.data.type === 'jsme-smiles' && e.data.smiles) {
+    const smi = e.data.smiles;
+    const molfile = e.data.molfile || '';
+    const input = document.getElementById('f_eSmiles');
+    const molInput = document.getElementById('f_eMolfile');
+    if(input) {
+      input.value = smi;
+      renderSmilesPreview();
+    }
+    if(molInput) molInput.value = molfile;
+    document.getElementById('jsmeModal').classList.remove('show');
+  }
+  if(e.data && e.data.type === 'jsme-cancel') {
+    document.getElementById('jsmeModal').classList.remove('show');
+  }
+});
+
+function updateDrawColor(c){
+  drawState.color=c;
+  document.getElementById('drawColorSwatch').style.background=c
+}
+
+document.getElementById('drawSize').addEventListener('input',function(){
+  drawState.size=parseInt(this.value);
+  document.getElementById('drawSizeLabel').textContent=this.value
+});
+
+function saveDrawState(){
+  const canvas=drawState.canvas;if(!canvas)return;
+  const dataUrl=canvas.toDataURL();
+  drawState.historyIdx++;
+  drawState.history=drawState.history.slice(0,drawState.historyIdx);
+  drawState.history.push(dataUrl);
+  if(drawState.history.length>drawState.maxHistory){drawState.history.shift();drawState.historyIdx--}
+}
+
+function undoDraw(){
+  if(drawState.historyIdx<=0)return;
+  drawState.historyIdx--;
+  restoreDrawState();
+  document.getElementById('drawStatus').textContent='撤销'
+}
+function redoDraw(){
+  if(drawState.historyIdx>=drawState.history.length-1)return;
+  drawState.historyIdx++;
+  restoreDrawState();
+  document.getElementById('drawStatus').textContent='重做'
+}
+function restoreDrawState(){
+  const canvas=drawState.canvas;if(!canvas)return;
+  const ctx=drawState.ctx;
+  const img=new Image();
+  img.onload=()=>{
+    const r=canvas.parentElement.getBoundingClientRect();
+    const w=r.width||800;
+    ctx.clearRect(0,0,w,450);
+    ctx.drawImage(img,0,0,w,450)
+  };
+  img.src=drawState.history[drawState.historyIdx]
+}
+function clearDraw(){
+  if(!confirm('确定清空画布？'))return;
+  const canvas=drawState.canvas;if(!canvas)return;
+  const ctx=drawState.ctx;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  drawState.history=[];drawState.historyIdx=-1;
+  saveDrawState();
+  document.getElementById('drawStatus').textContent='已清空'
+}
+
+function openDrawing(existingDataUrl){
+  document.getElementById('drawingModal').classList.add('show');
+  setTimeout(()=>{
+    const canvas=document.getElementById('drawCanvas');
+    drawState.tool='pen';drawState.color='#333333';drawState.size=3;
+    document.getElementById('drawColorSwatch').style.background='#333333';
+    document.getElementById('drawColor').value='#333333';
+    document.getElementById('drawSize').value=3;
+    document.getElementById('drawSizeLabel').textContent=3;
+    document.querySelectorAll('#drawToolbar .dt-btn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool==='pen'));
+    initCanvas(canvas);
+    if(existingDataUrl){
+      const img=new Image();
+      img.onload=()=>{
+        const ctx=drawState.ctx;
+        const r=canvas.parentElement.getBoundingClientRect();
+        ctx.clearRect(0,0,r.width,450);
+        ctx.drawImage(img,0,0,r.width,450);
+        saveDrawState()
+      };
+      img.src=existingDataUrl
+    }
+    document.getElementById('drawStatus').textContent='画布就绪'
+  },100)
+}
+function closeDrawing(){
+  if(drawState.history.length>1){
+    if(!confirm('画布有未保存的内容，确定放弃？'))return
+  }
+  document.getElementById('drawingModal').classList.remove('show')
+}
+function saveDrawing(){
+  const dataUrl=drawState.canvas.toDataURL('image/png');
+  if(dataUrl.length<1000){alert('画布为空，请先绘制');return}
+  // Store in a hidden field on the experiment form
+  const existing=document.getElementById('f_eDrawing');
+  if(existing)existing.value=dataUrl;
+  // Show preview
+  const preview=document.getElementById('drawPreview');
+  if(preview){preview.innerHTML='<img src="'+dataUrl+'" style="max-width:100%;max-height:160px;border-radius:4px"><div style="font-size:12px;color:#888;margin-top:4px">✅ 草图已绘制 ('+(dataUrl.length/1024).toFixed(0)+'KB)</div>';preview.style.display='block'}
+  document.getElementById('drawingModal').classList.remove('show');
+  document.getElementById('drawStatus').textContent='已保存'
+}
+
+// ============== 增强实验编辑表单（含画板） ==============
+function showExpForm(data){
+  const edit=!!data,locked=data&&(data.status==='已提交'||data.status==='已签批');
+  document.getElementById('modalTitle').textContent=edit?'编辑实验记录':'新建实验记录';
+  const popts=state.projects.map(p=>`<option value="${p.id}" ${data?.projectId===p.id||(!data&&p.id===state.currentProjectId)?'selected':''}>${esc(p.name)}</option>`).join('');
+  const lockWarn=locked?`<div style="background:#fde8e8;color:#e74c3c;padding:10px;border-radius:4px;margin-bottom:14px;font-size:13px">🔒 此实验记录已"${data.status}"，FDA数据完整性要求 — 内容不可修改</div>`:'';
+  document.getElementById('modalBody').innerHTML=`${lockWarn}<div class="form-group"><label>标题 *</label><input id="f_eTitle" value="${esc(data?.title||'')}" ${locked?'disabled':''}></div><div class="form-group"><label>所属项目</label><select id="f_eProject" ${locked?'disabled':''}>${popts}</select></div><div class="form-group"><label>🧬 化学结构式 <button class="btn btn-sm btn-outline" onclick="openJsmeEditor()" type="button" style="margin-left:8px">✏️ 打开分子编辑器</button></label><div class="smiles-preset"><span onclick="applySmiles('CCO')">乙醇</span><span onclick="applySmiles('CC(=O)Oc1ccccc1C(=O)O')">阿司匹林</span><span onclick="applySmiles('c1ccccc1')">苯</span><span onclick="applySmiles('CC(=O)O')">乙酸</span><span onclick="applySmiles('CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O')">布洛芬</span></div><input id="f_eSmiles" placeholder="输入SMILES字符串" value="${esc(data?.smiles||'')}" ${locked?'disabled':''} oninput="renderSmilesPreview()"><input type="hidden" id="f_eMolfile" value="${esc(data?.molfile||'')}"><div class="structure-canvas" id="smilesPreview" style="min-height:150px;margin-top:6px"><span style="color:#ccc">输入SMILES或打开分子编辑器绘制</span></div><div style="font-size:11px;color:#999;margin-top:2px">💡 可在 ChemDraw 中绘制后复制，在打开分子编辑器后粘贴</div></div><div class="form-group"><label>实验内容 (Markdown格式)</label><textarea id="f_eContent" rows="10" style="font-family:monospace;font-size:13px" ${locked?'disabled':''}>${esc(data?.content||'')}</textarea></div><div class="form-group"><label>📐 实验草图 <button class="btn btn-sm btn-outline" onclick="openDrawing('${(data?.drawing||'').replace(/'/g,'\\u0027')}')">✏️ 打开画板</button></label><input type="hidden" id="f_eDrawing" value="${esc(data?.drawing||'')}"><div id="drawPreview" ${data?.drawing?'style="display:block"':'style="display:none"'}>${data?.drawing?'<img src="'+data.drawing+'" style="max-width:100%;max-height:160px;border-radius:4px"><div style="font-size:12px;color:#888;margin-top:4px">✅ 草图已绘制</div>':''}</div></div>${data?`<div class="form-group"><label>当前状态</label><span class="badge ${EXP_BADGE[data.status]||'badge-gray'}">${esc(data.status)}</span></div>`:''}`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button>${!locked?`<button class="btn btn-primary" onclick="${edit?'updateExp('+data.id+')':'createExpWithSmiles()'}">${edit?'保存':'创建'}</button>`:''}`;
+  openModal();
+  setTimeout(()=>{const s=document.getElementById('f_eSmiles');if(s&&s.value)renderSmilesPreview()},100)
+}
+function applySmiles(s){document.getElementById('f_eSmiles').value=s;renderSmilesPreview()}
+async function renderSmilesPreview(){
+  const el=document.getElementById('smilesPreview');if(!el)return;
+  const smi=document.getElementById('f_eSmiles').value.trim();
+  el.innerHTML='';
+  if(!smi){el.innerHTML='<span style="color:#ccc">输入SMILES后自动渲染化学结构</span>';return}
+  try{
+    const c=document.createElement('canvas');c.width=400;c.height=200;
+    el.appendChild(c);
+    new SmilesDrawer.SmiDrawer({width:400,height:200}).draw(smi,c,'light')
+  }catch(e){el.innerHTML='<span style="color:#e74c3c;font-size:12px">结构渲染错误: '+e.message+'</span>'}
+}
+async function createExpWithSmiles(){
+  const t=document.getElementById('f_eTitle').value.trim();if(!t){alert('标题不能为空');return}
+  const e=await API.post('/api/experiments',{projectId:parseInt(document.getElementById('f_eProject').value)||null,title:t,content:document.getElementById('f_eContent').value,smiles:document.getElementById('f_eSmiles').value.trim()||'',molfile:document.getElementById('f_eMolfile').value||'',drawing:document.getElementById('f_eDrawing').value||''});
+  if(!e||e.error)return;closeModal();loadExperiments()
+}
+async function editExperimentById(id){const e=state.experiments.find(x=>x.id===id);if(e)showExpForm(e)}
+async function updateExp(id){
+  const t=document.getElementById('f_eTitle').value.trim();if(!t){alert('标题不能为空');return}
+  const r=await API.put('/api/experiments/'+id,{title:t,projectId:parseInt(document.getElementById('f_eProject').value)||null,content:document.getElementById('f_eContent').value,smiles:document.getElementById('f_eSmiles').value.trim()||'',molfile:document.getElementById('f_eMolfile').value||'',drawing:document.getElementById('f_eDrawing').value||''});
+  if(r&&r.error){alert(r.error);return}closeModal();loadExperiments();if(state.currentExpId===id)showExpDetail(id)
+}
+async function delExp(id){
+  const e=state.experiments.find(x=>x.id===id);
+  if(e&&(e.status==='已提交'||e.status==='已签批')){alert('已提交或已签批的实验记录不可删除（FDA数据完整性要求）');return}
+  if(!confirm('确定删除该实验记录？'))return;const r=await API.del('/api/experiments/'+id);if(r&&r.error){alert(r.error);return}loadExperiments()
+}
+
+// ============== ChemDraw .mol 导出 ==============
+let currentExpMolfile = '';
+function downloadMolfile() {
+  if(!currentExpMolfile) return;
+  const blob = new Blob([currentExpMolfile], {type: 'chemical/x-mdl-molfile'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'structure.mol';
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ============== 实验详情（含结构/附件/签批） ==============
+async function showExpDetail(id){
+  state.currentExpId=id;
+  switchPage('expDetail',document.querySelector('.menu-item[data-page="experiments"]'));
+  const e=await API.get('/api/experiments/'+id);if(!e)return;
+  const locked=e.status==='已提交'||e.status==='已签批';
+  document.getElementById('expDetailTitle').innerHTML=`${esc(e.title)} <span class="badge ${EXP_BADGE[e.status]||'badge-gray'}">${e.status}</span>`;
+  document.getElementById('expDetailContent').innerHTML=renderMarkdown(e.content||'(无内容)');
+  // 化学结构
+  const ss=document.getElementById('expStructureSection');
+  if(e.smiles){
+    ss.style.display='block';
+    document.getElementById('expSmilesDisplay').textContent='SMILES: '+e.smiles;
+    // Save molfile for download
+    currentExpMolfile = e.molfile || '';
+    const dlBtn = document.getElementById('expMolDownload');
+    if(currentExpMolfile) {
+      dlBtn.style.display='inline';
+    } else {
+      dlBtn.style.display='none';
+    }
+    const canvas=document.getElementById('expStructureCanvas');canvas.innerHTML='';
+    const c=document.createElement('canvas');c.width=400;c.height=200;
+    canvas.appendChild(c);
+    try{new SmilesDrawer.SmiDrawer({width:400,height:200}).draw(e.smiles,c,'light')}catch(ex){canvas.innerHTML='<span style="color:#e74c3c">渲染失败</span>'}
+  }else ss.style.display='none';
+  // 附件
+  const fl=document.getElementById('expFileList');
+  if(e.files&&e.files.length){
+    fl.innerHTML=e.files.map(f=>{
+      const ext=f.name.split('.').pop().toLowerCase();
+      const isImg=['png','jpg','jpeg','gif','webp'].includes(ext);
+      return `<div class="file-item">${isImg?`<img src="${f.url}">`:'📄'}<span>${esc(f.name)}</span><span class="del" onclick="delFile(${e.id},'${f.url}')">✕</span></div>`
+    }).join('')
+  }else fl.innerHTML='<span style="color:#ccc;font-size:13px">暂无附件</span>';
+  // 实验草图
+  const ds=document.getElementById('expDrawingSection');
+  const dd=document.getElementById('expDrawingDisplay');
+  if(e.drawing&&e.drawing.length>100){ds.style.display='block';dd.innerHTML='<img src="'+e.drawing+'" style="max-width:100%;max-height:400px;border-radius:4px">'}else ds.style.display='none';
   // 版本历史
-  const verData = await API.get(`/api/experiments/${id}/versions`);
-  const verCount = verData?.versions?.length || 0;
-  document.getElementById('expVersionInfo').innerHTML = `
-    <span>版本历史</span>
-    <span style="color:#888;font-size:13px">共 ${verCount} 次修改记录</span>
-  `;
-  const verBody = document.getElementById('expVersionList');
-  if(verCount > 0) {
-    const vers = [...verData.versions].reverse();
-    verBody.innerHTML = vers.map(v => `
-      <tr>
-        <td style="color:#888;font-size:12px">${esc(v.updatedAt)}</td>
-        <td>${esc(v.updatedBy)}</td>
-        <td>${esc(v.title)}</td>
-        <td><button class="btn btn-sm btn-outline" onclick="alert(${JSON.stringify(v.content||'(内容已归档)')})">查看</button></td>
-      </tr>
-    `).join('');
-  } else {
-    verBody.innerHTML = '<tr><td colspan="4"><div class="empty-state">无历史版本</div></td></tr>';
-  }
-  
+  const vd=await API.get('/api/experiments/'+id+'/versions');
+  document.getElementById('expVersionInfo').innerHTML=`<span>版本历史</span><span style="color:#888;font-size:13px">共 ${vd?.versions?.length||0} 次修改记录</span>`;
+  const vb=document.getElementById('expVersionList');
+  if(vd?.versions?.length>0){const vs=[...vd.versions].reverse();vb.innerHTML=vs.map(v=>`<tr><td style="color:#888;font-size:12px">${esc(v.updatedAt)}</td><td>${esc(v.updatedBy)}</td><td>${esc(v.title)}</td><td><button class="btn btn-sm btn-outline" onclick="alert(${JSON.stringify(v.content||'(已归档)')})">查看</button></td></tr>`).join('')}
+  else vb.innerHTML='<tr><td colspan="4"><div class="empty-state">无历史版本</div></td></tr>';
   // 签批历史
-  const signBody = document.getElementById('expSignHistory');
-  if(e.signHistory && e.signHistory.length > 0) {
-    signBody.innerHTML = e.signHistory.map(s => `
-      <tr>
-        <td style="color:#888;font-size:12px">${esc(s.time)}</td>
-        <td><span class="badge ${s.action==='签批'?'badge-green':'badge-orange'}">${esc(s.action)}</span></td>
-        <td>${esc(s.user)}</td>
-        <td>${esc(s.comment||'-')}</td>
-      </tr>
-    `).join('');
-  } else {
-    signBody.innerHTML = '<tr><td colspan="4"><div class="empty-state">暂无签批记录</div></td></tr>';
-  }
-  
+  const sh=document.getElementById('expSignHistory');
+  if(e.signHistory&&e.signHistory.length>0)sh.innerHTML=e.signHistory.map(s=>`<tr><td style="color:#888;font-size:12px">${esc(s.time)}</td><td><span class="badge ${s.action==='签批'?'badge-green':'badge-orange'}">${esc(s.action)}</span></td><td>${esc(s.user)}</td><td>${esc(s.comment||'-')}</td></tr>`).join('');
+  else sh.innerHTML='<tr><td colspan="4"><div class="empty-state">暂无签批记录</div></td></tr>';
   // 操作按钮
-  const expActions = document.getElementById('expDetailActions');
-  if(isLocked) {
-    expActions.innerHTML = `
-      <span style="color:#e74c3c;font-size:13px;margin-right:10px">🔒 已锁定（${e.status}）</span>
-      <button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>
-    `;
-  } else {
-    expActions.innerHTML = `
-      <button class="btn btn-sm btn-outline" onclick="editExperiment()">✏ 编辑</button>
-      ${e.status==='草稿'?`<button class="btn btn-sm btn-primary" onclick="submitExperiment(${id})">📤 提交审核</button>`:''}
-      <button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>
-    `;
-  }
-  
-  // 如果是已提交状态，显示签批按钮
-  const expApproveActions = document.getElementById('expApproveActions');
-  if(e.status === '已提交') {
-    expApproveActions.innerHTML = `
-      <div class="card-title">签批操作</div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <input id="approveComment" placeholder="签批意见（可选）" style="flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:4px;font-size:13px">
-        <button class="btn btn-success" onclick="approveExperiment(${id})">✅ 签批通过</button>
-      </div>
-    `;
-  } else {
-    expApproveActions.innerHTML = '';
-  }
+  const ea=document.getElementById('expDetailActions');
+  if(locked)ea.innerHTML=`<span style="color:#e74c3c;font-size:13px;margin-right:10px">🔒 已锁定（${e.status}）</span><button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>`;
+  else ea.innerHTML=`<button class="btn btn-sm btn-outline" onclick="editExperiment()">✏ 编辑</button><button class="btn btn-sm btn-primary" onclick="showUploadModal(${id})">📎 上传附件</button>${e.status==='草稿'?`<button class="btn btn-sm btn-primary" onclick="submitExperiment(${id})">📤 提交审核</button>`:''}<button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>`;
+  // 签批区
+  const aa=document.getElementById('expApproveActions');
+  aa.innerHTML=e.status==='已提交'?`<div class="card-title">签批操作</div><div style="display:flex;gap:10px;align-items:center"><input id="approveComment" placeholder="签批意见（可选）" style="flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:4px;font-size:13px"><button class="btn btn-success" onclick="approveExperiment(${id})">✅ 签批通过</button></div>`:''
+}
+async function submitExperiment(id){if(!confirm('提交后将进入审核流程，是否确认提交？'))return;const r=await API.post('/api/experiments/'+id+'/submit',{});if(r.error){alert(r.error);return}await loadExperiments();showExpDetail(id)}
+async function approveExperiment(id){if(!confirm('签批后实验记录将永久锁定（FDA数据完整性要求），不可再修改。确认签批？'))return;const c=document.getElementById('approveComment')?.value||'';const r=await API.post('/api/experiments/'+id+'/approve',{comment:c});if(r.error){alert(r.error);return}await loadExperiments();showExpDetail(id)}
+function editExperiment(){const e=state.experiments.find(x=>x.id===state.currentExpId);if(e)showExpForm(e)}
+function showExperimentsPage(){switchPage('experiments',document.querySelector('.menu-item[data-page="experiments"]'))}
+
+// ============== 附件上传 ==============
+function showUploadModal(expId){
+  document.getElementById('modalTitle').textContent='上传附件';
+  document.getElementById('modalBody').innerHTML=`<div class="upload-zone" id="uploadZone" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDrop(event,${expId})"><div style="font-size:36px;margin-bottom:8px">📁</div><div>拖拽文件到此处上传</div><div style="font-size:12px;color:#bbb;margin-top:4px">或点击选择文件（支持图片、PDF、Excel等，最大100MB）</div><input type="file" id="fileInput" style="display:none" onchange="handleFileSelect(event,${expId})"></div><div id="uploadProgress" style="display:none;margin-top:10px"><div class="progress-bar"><div class="fill" id="uploadProgressBar" style="width:0%"></div></div><div style="text-align:center;color:#888;font-size:12px;margin-top:4px" id="uploadStatus">上传中...</div></div>`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">完成</button>`;
+  openModal();
+  setTimeout(()=>{document.getElementById('uploadZone').onclick=()=>document.getElementById('fileInput').click()},100)
+}
+function handleDrop(e,expId){e.preventDefault();const f=e.dataTransfer.files[0];if(f)doUpload(expId,f)}
+function handleFileSelect(e,expId){const f=e.target.files[0];if(f)doUpload(expId,f)}
+async function doUpload(expId,file){
+  const prog=document.getElementById('uploadProgress');prog.style.display='block';
+  const bar=document.getElementById('uploadProgressBar');const st=document.getElementById('uploadStatus');
+  const fd=new FormData();fd.append('file',file);
+  st.textContent='上传中...';bar.style.width='50%';
+  const r=await API.upload('/api/upload',fd);
+  if(r&&r.url){
+    bar.style.width='100%';st.textContent='上传成功！';
+    const e=state.experiments.find(x=>x.id===expId);
+    if(e){if(!e.files)e.files=[];e.files.push({name:r.originalName,url:r.url,size:r.size});await API.put('/api/experiments/'+expId,{files:e.files})}
+    setTimeout(closeModal,800)
+  }else{st.textContent='上传失败';bar.style.width='0%'}
+}
+async function delFile(expId,url){
+  await API.post('/api/upload/delete',{url});
+  const e=state.experiments.find(x=>x.id===expId);
+  if(e&&e.files){e.files=e.files.filter(f=>f.url!==url);await API.put('/api/experiments/'+expId,{files:e.files})}
+  showExpDetail(expId)
 }
 
-async function submitExperiment(id) {
-  if(!confirm('提交后将进入审核流程，是否确认提交？')) return;
-  const res = await API.post(`/api/experiments/${id}/submit`, {});
-  if(res.error){ alert(res.error); return; }
-  await loadExperiments();
-  showExpDetail(id);
-}
-
-async function approveExperiment(id) {
-  if(!confirm('签批后实验记录将永久锁定（FDA数据完整性要求），不可再修改。确认签批？')) return;
-  const comment = document.getElementById('approveComment')?.value || '';
-  const res = await API.post(`/api/experiments/${id}/approve`, {comment});
-  if(res.error){ alert(res.error); return; }
-  await loadExperiments();
-  showExpDetail(id);
-}
-
-function editExperiment() {
-  const e = state.experiments.find(x => x.id === state.currentExpId);
-  if(e) showExpForm(e);
-}
-
-function showExperimentsPage() { switchPage('experiments', document.querySelector('.menu-item[data-page="experiments"]')); }
-
-// ============== Markdown渲染(简易) ==============
-function renderMarkdown(text) {
-  return text
-    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-    .replace(/^# (.+)$/gm, '<h2>$1</h2>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/^- (.+)$/gm, '<li>$1</li>')
-    .replace(/(<li>.*?<\/li>\n?)+/g, '<ul>$&</ul>')
-    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
-    .replace(/\n\n/g, '</p><p>')
-    .replace(/\n/g, '<br>')
-    .replace(/^(.+)$/, '<p>$1</p>')
-    .replace(/<p><\/p>/g, '')
-    .replace(/<ul><p>/g, '<ul>')
-    .replace(/<\/p><\/ul>/g, '</ul>')
-    .replace(/<p><li>/g, '<li>')
-    .replace(/<\/li><\/p>/g, '</li>');
-}
+// ============== Markdown ==============
+function renderMarkdown(t){return t.replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h2>$1</h2>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^- (.+)$/gm,'<li>$1</li>').replace(/(<li>.*?<\/li>\n?)+/g,'<ul>$&</ul>').replace(/^\d+\. (.+)$/gm,'<li>$1</li>').replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>').replace(/^(.+)$/,'<p>$1</p>').replace(/<p><\/p>/g,'').replace(/<ul><p>/g,'<ul>').replace(/<\/p><\/ul>/g,'</ul>').replace(/<p><li>/g,'<li>').replace(/<\/li><\/p>/g,'</li>')}
 
 // ============== 消息中心 ==============
-async function loadMessages() {
-  const type = document.querySelector('#pageMessages .msg-filter.active')?.dataset?.type || 'all';
-  const msgs = await API.get('/api/messages?type='+type) || [];
-  const tbody = document.getElementById('messageList');
-  tbody.innerHTML = msgs.length ? msgs.map(m => `
-    <tr style="${m.read?'':'font-weight:600;background:#f8faff'}">
-      <td><input type="checkbox" class="msg-check" value="${m.id}"></td>
-      <td><span class="badge ${m.type==='Plug'?'badge-blue':m.type==='InProject'?'badge-orange':'badge-green'}">${m.type}</span></td>
-      <td>${esc(m.title)}</td>
-      <td>${esc(m.content)}</td>
-      <td style="color:#999;font-size:12px">${m.time}</td>
-      <td><button class="btn btn-sm btn-outline" onclick="markMsgRead(${m.id})">${m.read?'已读':'标为已读'}</button></td>
-    </tr>`).join('') : '<tr><td colspan="6"><div class="empty-state" style="padding:20px">暂无消息</div></td></tr>';
-  // Count unread
-  const unread = msgs.filter(m => !m.read).length;
-  document.getElementById('msgUnreadCount').textContent = unread ? `(${unread}条未读)` : '';
+async function loadMessages(){
+  const t=document.querySelector('#pageMessages .msg-filter.active')?.dataset?.type||'all';
+  const ms=await API.get('/api/messages?type='+t)||[];
+  const tb=document.getElementById('messageList');
+  tb.innerHTML=ms.length?ms.map(m=>`<tr style="${m.read?'':'font-weight:600;background:#f8faff'}"><td></td><td><span class="badge ${m.type==='Plug'?'badge-blue':m.type==='InProject'?'badge-orange':'badge-green'}">${m.type}</span></td><td>${esc(m.title)}</td><td>${esc(m.content)}</td><td style="color:#999;font-size:12px">${m.time}</td><td><button class="btn btn-sm btn-outline" onclick="markMsgRead(${m.id})">${m.read?'已读':'标为已读'}</button></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty-state" style="padding:20px">暂无消息</div></td></tr>';
+  const u=ms.filter(m=>!m.read).length;document.getElementById('msgUnreadCount').textContent=u?`(${u}条未读)`:''
 }
+function filterMessages(el,t){document.querySelectorAll('#pageMessages .msg-filter').forEach(f=>f.className='badge badge-gray');el.className='badge badge-blue';el.dataset.type=t;loadMessages()}
+async function markMsgRead(id){await API.post('/api/messages/read',{id});loadMessages()}
+async function markAllRead(){await API.post('/api/messages/read-all',{});setMessageCount();loadMessages()}
+async function setMessageCount(){const ms=await API.get('/api/messages?type=all')||[];const u=ms.filter(m=>!m.read).length;const b=document.getElementById('msgMenuBadge');if(b)b.remove();if(u>0){const m=document.querySelector('.menu-item[data-page="messages"]');const n=document.createElement('span');n.id='msgMenuBadge';n.style.cssText='background:#e74c3c;color:#fff;border-radius:10px;padding:1px 6px;font-size:11px;margin-left:auto';n.textContent=u;m.appendChild(n)}}
 
-function filterMessages(el, type) {
-  document.querySelectorAll('#pageMessages .msg-filter').forEach(f => f.className='badge badge-gray');
-  el.className='badge badge-blue';
-  el.dataset.type = type;
-  loadMessages();
+// ============== 日程 ==============
+async function loadSchedule(){
+  const items=await API.get('/api/schedule')||[];
+  document.getElementById('scheduleList').innerHTML=items.length?items.map(s=>`<div class="stat-card" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div><div style="font-weight:600;font-size:14px">${esc(s.title)}</div><div style="color:#888;font-size:13px;margin-top:4px">📅 ${s.date} ${s.time?'⏰ '+s.time:''} ${s.location?'📍 '+esc(s.location):''}</div></div><button class="btn btn-sm btn-danger" onclick="delSchedule(${s.id})">删除</button></div>`).join(''):'<div class="empty-state" style="padding:30px">暂无日程安排</div>'
 }
-
-async function markMsgRead(id) {
-  await API.post('/api/messages/read', {id});
-  loadMessages();
+function showScheduleForm(){
+  document.getElementById('modalTitle').textContent='新建日程';
+  document.getElementById('modalBody').innerHTML=`<div class="form-group"><label>日程标题 *</label><input id="f_sTitle"></div><div class="form-row"><div class="form-group"><label>日期 *</label><input id="f_sDate" type="date" value="${new Date().toISOString().split('T')[0]}"></div><div class="form-group"><label>时间</label><input id="f_sTime" type="time"></div></div><div class="form-row"><div class="form-group"><label>地点</label><input id="f_sLocation" placeholder="会议室/地点"></div><div class="form-group"><label>提醒</label><label><input id="f_sRemind" type="checkbox" checked> 开启提醒</label></div></div>`;
+  document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="createSchedule()">创建</button>`;openModal()
 }
-
-async function markAllRead() {
-  await API.post('/api/messages/read-all', {});
-  setMessageCount();
-  loadMessages();
-}
-
-async function setMessageCount() {
-  const msgs = await API.get('/api/messages?type=all') || [];
-  const unread = msgs.filter(m => !m.read).length;
-  if(unread > 0) {
-    let badge = document.getElementById('msgMenuBadge');
-    if(!badge) {
-      const menuItem = document.querySelector('.menu-item[data-page="messages"]');
-      badge = document.createElement('span');
-      badge.id='msgMenuBadge';
-      badge.style.cssText = 'background:#e74c3c;color:#fff;border-radius:10px;padding:1px 6px;font-size:11px;margin-left:auto';
-      menuItem.appendChild(badge);
-    }
-    badge.textContent = unread;
-  } else {
-    const badge = document.getElementById('msgMenuBadge');
-    if(badge) badge.remove();
-  }
-}
-
-// ============== 日程管理 ==============
-async function loadSchedule() {
-  const items = await API.get('/api/schedule') || [];
-  const container = document.getElementById('scheduleList');
-  container.innerHTML = items.length ? items.map(s => `
-    <div class="stat-card" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <div>
-        <div style="font-weight:600;font-size:14px">${esc(s.title)}</div>
-        <div style="color:#888;font-size:13px;margin-top:4px">
-          📅 ${s.date} ${s.time ? '⏰ '+s.time : ''} ${s.location ? '📍 '+esc(s.location) : ''}
-        </div>
-      </div>
-      <button class="btn btn-sm btn-danger" onclick="delSchedule(${s.id})">删除</button>
-    </div>
-  `).join('') : '<div class="empty-state" style="padding:30px">暂无日程安排</div>';
-}
-
-function showScheduleForm() {
-  document.getElementById('modalTitle').textContent = '新建日程';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>日程标题 *</label><input id="f_sTitle"></div>
-    <div class="form-row">
-      <div class="form-group"><label>日期 *</label><input id="f_sDate" type="date" value="${new Date().toISOString().split('T')[0]}"></div>
-      <div class="form-group"><label>时间</label><input id="f_sTime" type="time"></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>地点</label><input id="f_sLocation" placeholder="会议室/地点"></div>
-      <div class="form-group"><label>提醒</label><label><input id="f_sRemind" type="checkbox" checked> 开启提醒</label></div>
-    </div>
-  `;
-  document.getElementById('modalActions').innerHTML = `
-    <button class="btn btn-outline" onclick="closeModal()">取消</button>
-    <button class="btn btn-primary" onclick="createSchedule()">创建</button>
-  `;
-  openModal();
-}
-
-async function createSchedule() {
-  const title = document.getElementById('f_sTitle').value.trim();
-  const date = document.getElementById('f_sDate').value;
-  if(!title||!date){ alert('标题和日期不能为空'); return; }
-  await API.post('/api/schedule',{title,date,time:document.getElementById('f_sTime').value,location:document.getElementById('f_sLocation').value,remind:document.getElementById('f_sRemind').checked});
-  closeModal(); loadSchedule();
-}
-
-async function delSchedule(id) {
-  if(!confirm('确定删除该日程？')) return;
-  await API.del('/api/schedule/'+id);
-  loadSchedule();
-}
+async function createSchedule(){const t=document.getElementById('f_sTitle').value.trim(),d=document.getElementById('f_sDate').value;if(!t||!d){alert('标题和日期不能为空');return}await API.post('/api/schedule',{title:t,date:d,time:document.getElementById('f_sTime').value,location:document.getElementById('f_sLocation').value,remind:document.getElementById('f_sRemind').checked});closeModal();loadSchedule()}
+async function delSchedule(id){if(!confirm('确定删除该日程？'))return;await API.del('/api/schedule/'+id);loadSchedule()}
 
 // ============== 活动日志 ==============
-async function loadActivityLogs() {
-  const app = document.querySelector('#pageTodo .log-filter.active')?.dataset?.app || 'all';
-  const logs = await API.get('/api/activity-logs?app='+app+'&limit=50') || [];
-  const tbody = document.getElementById('activityLogBody');
-  tbody.innerHTML = logs.length ? logs.map(l => `
-    <tr>
-      <td style="color:#999;font-size:12px">${l.time}</td>
-      <td><span class="badge ${l.app==='Plug'?'badge-blue':l.app==='InProject'?'badge-orange':'badge-green'}">${esc(l.app)}</span></td>
-      <td>${esc(l.user)}</td>
-      <td>${esc(l.content)}</td>
-    </tr>
-  `).join('') : '<tr><td colspan="4"><div class="empty-state">暂无操作日志</div></td></tr>';
-}
-
-function filterActivityLogs(el, app) {
-  document.querySelectorAll('#pageTodo .log-filter').forEach(f => f.className='badge badge-gray');
-  el.className='badge badge-blue';
-  el.dataset.app = app;
-  loadActivityLogs();
-}
+async function loadActivityLogs(){const a=document.querySelector('#pageTodo .log-filter.active')?.dataset?.app||'all';const logs=await API.get('/api/activity-logs?app='+a+'&limit=50')||[];const tb=document.getElementById('activityLogBody');tb.innerHTML=logs.length?logs.map(l=>`<tr><td style="color:#999;font-size:12px">${l.time}</td><td><span class="badge ${l.app==='Plug'?'badge-blue':l.app==='InProject'?'badge-orange':'badge-green'}">${esc(l.app)}</span></td><td>${esc(l.user)}</td><td>${esc(l.content)}</td></tr>`).join(''):'<tr><td colspan="4"><div class="empty-state">暂无操作日志</div></td></tr>'}
+function filterActivityLogs(el,a){document.querySelectorAll('#pageTodo .log-filter').forEach(f=>f.className='badge badge-gray');el.className='badge badge-blue';el.dataset.app=a;loadActivityLogs()}
 
 // ============== 个人信息 ==============
-function loadProfile() {
-  if(!state.user) return;
-  document.getElementById('profileUsername').textContent = state.user.username;
-  document.getElementById('profileNicknameDisplay').textContent = state.user.nickname;
-  document.getElementById('profileCompanyDisplay').textContent = state.user.company||'-';
-  document.getElementById('profileRoleDisplay').textContent = state.user.role==='admin'?'管理员':'普通用户';
-  document.getElementById('profileDept').value = state.user.department||'';
-  document.getElementById('profileTitle').value = state.user.title||'';
-  document.getElementById('profileEmail').value = state.user.email||'';
-  document.getElementById('profilePhone').value = state.user.phone||'';
-  document.getElementById('profileLeader').value = state.user.leader||'';
-}
-
-async function saveProfile() {
-  const nickname = document.getElementById('profileNickname').value.trim();
-  const data = {
-    nickname: nickname || document.getElementById('profileNicknameDisplay').textContent,
-    department: document.getElementById('profileDept').value,
-    title: document.getElementById('profileTitle').value,
-    email: document.getElementById('profileEmail').value,
-    phone: document.getElementById('profilePhone').value,
-    leader: document.getElementById('profileLeader').value
-  };
-  const res = await API.put('/api/profile', data);
-  if(!res || res.error){ alert('保存失败'); return; }
-  // Update local
-  state.user.nickname = data.nickname;
-  state.user.department = data.department;
-  state.user.title = data.title;
-  document.getElementById('userName').textContent = data.nickname;
-  document.getElementById('userAvatar').textContent = data.nickname.charAt(0);
-  document.getElementById('profileNicknameDisplay').textContent = data.nickname;
-  document.getElementById('profileCompanyDisplay').textContent = state.user.company||'-';
-  setMessageCount();
-  loadMessages();
-  alert('保存成功');
-}
+function loadProfile(){if(!state.user)return;document.getElementById('profileUsername').textContent=state.user.username;document.getElementById('profileNicknameDisplay').textContent=state.user.nickname;document.getElementById('profileCompanyDisplay').textContent=state.user.company||'-';document.getElementById('profileRoleDisplay').textContent=state.user.role==='admin'?'管理员':'普通用户';document.getElementById('profileDept').value=state.user.department||'';document.getElementById('profileTitle').value=state.user.title||'';document.getElementById('profileEmail').value=state.user.email||'';document.getElementById('profilePhone').value=state.user.phone||'';document.getElementById('profileLeader').value=state.user.leader||''}
+async function saveProfile(){const d={nickname:document.getElementById('profileNicknameDisplay').textContent,department:document.getElementById('profileDept').value,title:document.getElementById('profileTitle').value,email:document.getElementById('profileEmail').value,phone:document.getElementById('profilePhone').value,leader:document.getElementById('profileLeader').value};const r=await API.put('/api/profile',d);if(r&&r.error){alert('保存失败');return}state.user.nickname=d.nickname;state.user.department=d.department;state.user.title=d.title;document.getElementById('userName').textContent=d.nickname;document.getElementById('userAvatar').textContent=d.nickname.charAt(0);document.getElementById('profileNicknameDisplay').textContent=d.nickname;alert('保存成功')}
 
 // ============== 用户管理 ==============
-async function loadUsers() {
-  state.users = await API.get('/api/users') || [];
-  document.getElementById('userList').innerHTML = state.users.map(u => `
-    <tr><td>${u.id}</td><td>${esc(u.username)}</td><td>${esc(u.nickname)}</td><td><span class="badge ${u.role==='admin'?'badge-red':'badge-blue'}">${esc(u.role)}</span></td></tr>
-  `).join('');
-}
-
-function showUserForm() {
-  document.getElementById('modalTitle').textContent = '添加用户';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>用户名 *</label><input id="f_uName"></div>
-    <div class="form-group"><label>密码 *</label><input id="f_uPass" type="password"></div>
-    <div class="form-group"><label>昵称</label><input id="f_uNick"></div>
-  `;
-  document.getElementById('modalActions').innerHTML = `
-    <button class="btn btn-outline" onclick="closeModal()">取消</button>
-    <button class="btn btn-primary" onclick="addUser()">添加</button>
-  `;
-  document.getElementById('modalOverlay').classList.add('show');
-}
-
-async function addUser() {
-  const username = document.getElementById('f_uName').value.trim();
-  const password = document.getElementById('f_uPass').value;
-  if(!username||!password){ alert('用户名和密码不能为空'); return; }
-  const res = await API.post('/api/users',{username,password,nickname:document.getElementById('f_uNick').value.trim()});
-  if(res.error){ alert(res.error); return; }
-  closeModal(); loadUsers();
-}
+async function loadUsers(){state.users=await API.get('/api/users')||[];document.getElementById('userList').innerHTML=state.users.map(u=>`<tr><td>${u.id}</td><td>${esc(u.username)}</td><td>${esc(u.nickname)}</td><td><span class="badge ${u.role==='admin'?'badge-red':'badge-blue'}">${esc(u.role)}</span></td></tr>`).join('')}
+function showUserForm(){document.getElementById('modalTitle').textContent='添加用户';document.getElementById('modalBody').innerHTML=`<div class="form-group"><label>用户名 *</label><input id="f_uName"></div><div class="form-group"><label>密码 *</label><input id="f_uPass" type="password"></div><div class="form-group"><label>昵称</label><input id="f_uNick"></div>`;document.getElementById('modalActions').innerHTML=`<button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="addUser()">添加</button>`;openModal()}
+async function addUser(){const u=document.getElementById('f_uName').value.trim(),p=document.getElementById('f_uPass').value;if(!u||!p){alert('用户名和密码不能为空');return}const r=await API.post('/api/users',{username:u,password:p,nickname:document.getElementById('f_uNick').value.trim()});if(r.error){alert(r.error);return}closeModal();loadUsers()}
 
 // ============== UI工具 ==============
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
-function openModal(){ document.getElementById('modalOverlay').classList.add('show'); }
-
-
-// 点击遮罩关闭弹窗
-document.getElementById('modalOverlay').addEventListener('click', function(e) {
-  if(e.target===this) closeModal();
-});
-
-// 键盘事件 - 回车登录
-document.addEventListener('keydown', function(e) {
-  if(e.key==='Enter' && document.getElementById('loginPage').style.display!=='none') doLogin();
-});
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}
+function openModal(){document.getElementById('modalOverlay').classList.add('show')}
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.getElementById('loginPage').style.display!=='none')doLogin()});
 
 // ============== 初始化 ==============
-// Check if already logged in
-if(localStorage.token) {
-  fetch('/api/me',{headers:{'x-auth-token':localStorage.token}}).then(r=>r.ok?r.json():null).then(user=>{
-    if(user) {
-      state.user = user;
-      document.getElementById('loginPage').style.display='none';
-      document.getElementById('appPage').style.display='flex';
-      document.getElementById('userName').textContent = user.nickname;
-      document.getElementById('userAvatar').textContent = user.nickname.charAt(0);
-      loadDashboard();
-    } else { localStorage.removeItem('token'); }
-  });
-}
-
-// Load projects data for reference
+if(localStorage.token){fetch('/api/me',{headers:{'x-auth-token':localStorage.token}}).then(r=>r.ok?r.json():null).then(u=>{if(u){state.user=u;document.getElementById('loginPage').style.display='none';document.getElementById('appPage').style.display='flex';document.getElementById('userName').textContent=u.nickname;document.getElementById('userAvatar').textContent=u.nickname.charAt(0);loadDashboard()}else localStorage.removeItem('token')})}
 fetch('/api/projects',{headers:{'x-auth-token':localStorage.token||''}}).then(r=>r.ok?r.json():[]).then(p=>{state.projects=p});
 </script>
 </body>

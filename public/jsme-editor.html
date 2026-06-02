@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=600">
+<title>JSME Molecule Editor</title>
+<script src="/lib/jsme/jsme.nocache.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#f8f9fa;padding:6px;font-size:13px}
+.toolbar{display:flex;gap:8px;align-items:center;padding:6px 10px;background:#fff;border:1px solid #ddd;border-radius:6px 6px 0 0}
+.toolbar .title{font-size:14px;font-weight:600;color:#333}
+.toolbar .status{font-size:12px;color:#888;margin-left:auto}
+.editor-wrap{background:#fff;border:1px solid #ddd;border-top:none;padding:4px;min-height:300px}
+.format-tabs{display:flex;gap:0;border-bottom:1px solid #ddd;background:#f5f5f5;border-radius:4px 4px 0 0;margin-top:6px}
+.format-tabs span{padding:6px 16px;cursor:pointer;font-size:12px;color:#666;border-bottom:2px solid transparent;transition:.12s}
+.format-tabs span.active{color:#1388ff;border-bottom-color:#1388ff;font-weight:600}
+.format-panel{display:none;padding:6px 0}
+.format-panel.active{display:block}
+.format-panel textarea{width:100%;padding:8px;border:1px solid #ddd;border-radius:4px;font-size:12px;font-family:monospace;resize:vertical;min-height:60px}
+.format-panel textarea:focus{border-color:#1388ff;outline:none}
+.action-bar{display:flex;gap:6px;padding:4px 0;flex-wrap:wrap;align-items:center}
+.presets{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+.presets span{padding:2px 8px;border:1px solid #e0e0e0;border-radius:12px;font-size:11px;cursor:pointer;transition:.12s;color:#555}
+.presets span:hover{border-color:#1388ff;color:#1388ff;background:#f0f4ff}
+.btn{padding:5px 12px;border:none;border-radius:4px;cursor:pointer;font-size:12px;transition:.12s}
+.btn-primary{background:#1388ff;color:#fff}
+.btn-primary:hover{background:#0071e3}
+.btn-success{background:#27ae60;color:#fff}
+.btn-success:hover{background:#219a52}
+.btn-outline{background:#fff;border:1px solid #ddd;color:#666}
+.btn-outline:hover{border-color:#1388ff;color:#1388ff}
+.hint{font-size:11px;color:#999;margin:2px 0}
+</style>
+</head>
+<body>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <span class="title">🧬 JSME 分子编辑器</span>
+  <span class="status" id="jsmeStatus">加载中...</span>
+</div>
+
+<!-- JSME Canvas -->
+<div id="jsmeContainer" class="editor-wrap"></div>
+
+<!-- Presets -->
+<div class="presets" style="margin-top:4px">
+  <span onclick="loadPreset('CCO')">乙醇</span>
+  <span onclick="loadPreset('c1ccccc1')">苯</span>
+  <span onclick="loadPreset('CC(=O)O')">乙酸</span>
+  <span onclick="loadPreset('CC(=O)Oc1ccccc1C(=O)O')">阿司匹林</span>
+  <span onclick="loadPreset('CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O')">布洛芬</span>
+  <span onclick="loadPreset('C1=CC=C2C(=C1)C(=O)NC2=O')">苯二甲酰亚胺</span>
+</div>
+
+<!-- Format Tabs: SMILES / Molfile / Paste -->
+<div class="format-tabs">
+  <span class="active" data-tab="smiles" onclick="switchFormat('smiles')">SMILES</span>
+  <span data-tab="molfile" onclick="switchFormat('molfile')">📄 Molfile (ChemDraw)</span>
+  <span data-tab="paste" onclick="switchFormat('paste')">📋 从ChemDraw粘贴</span>
+</div>
+
+<!-- SMILES Panel -->
+<div class="format-panel active" id="panelSmiles">
+  <div class="action-bar">
+    <button class="btn btn-outline" onclick="importSmiles()">⬆ 导入</button>
+    <input id="smilesInput" placeholder="输入 SMILES，如 CCO" style="flex:1;padding:5px 8px;border:1px solid #ddd;border-radius:4px;font-family:monospace;font-size:13px">
+    <button class="btn btn-outline" onclick="exportSmiles()">⬇ 导出</button>
+  </div>
+  <div class="hint">SMILES 为线性文本表示法，适用于快速输入</div>
+</div>
+
+<!-- Molfile Panel (ChemDraw compatible) -->
+<div class="format-panel" id="panelMolfile">
+  <div class="action-bar">
+    <button class="btn btn-outline" onclick="importMolfile()">⬆ 导入 Molfile</button>
+    <button class="btn btn-outline" onclick="exportMolfile()">⬇ 导出 Molfile</button>
+    <button class="btn btn-outline" onclick="downloadMolfile()">💾 下载 .mol</button>
+  </div>
+  <textarea id="molfileInput" rows="4" placeholder="MDL Molfile V2000 格式&#10;粘贴从 ChemDraw 导出的 .mol 文件内容..."></textarea>
+  <div class="hint">Molfile 是 ChemDraw、ChemOffice 等化学软件的标准交换格式。绘制后导出可在 ChemDraw 中打开。</div>
+</div>
+
+<!-- Paste from ChemDraw Panel -->
+<div class="format-panel" id="panelPaste">
+  <div class="hint" style="margin-bottom:4px">在 ChemDraw 中复制结构 (Ctrl+C)，然后粘贴到下方：</div>
+  <textarea id="pasteInput" rows="4" placeholder="在此粘贴 ChemDraw 复制的内容（自动识别 SMILES 或 Molfile）..."></textarea>
+  <div class="action-bar">
+    <button class="btn btn-outline" onclick="pasteFromClipboard()">📋 从剪贴板粘贴</button>
+    <button class="btn btn-primary" onclick="importPasted()">⬆ 导入编辑器</button>
+  </div>
+</div>
+
+<!-- Confirm button -->
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #eee">
+  <button class="btn btn-outline" onclick="sendCancel()">取消</button>
+  <button class="btn btn-success" onclick="sendConfirm()">✅ 确认结构 → 保存到实验</button>
+</div>
+
+<script>
+let jsmeApp = null;
+let currentTab = 'smiles';
+
+// JSME loaded callback
+var jsme_onLoad = function() {
+  try {
+    jsmeApp = new JSApplet.JSME("jsmeContainer", "100%", "280px", {
+      options: "oldlook,star,hydrogens,depictaction,autoez,paste,zoom,showatomtips"
+    });
+    document.getElementById('jsmeStatus').textContent = '✅ 就绪 — 开始绘制';
+    
+    // Load initial molecule from URL params
+    const params = new URLSearchParams(window.location.search);
+    const initSmiles = params.get('smiles');
+    if(initSmiles && jsmeApp) {
+      setTimeout(() => {
+        try { jsmeApp.readMol(initSmiles); } catch(e) {}
+      }, 500);
+    }
+  } catch(e) {
+    document.getElementById('jsmeStatus').textContent = '❌ ' + e.message;
+  }
+};
+
+// Tab switching
+function switchFormat(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.format-tabs span').forEach(s => s.classList.toggle('active', s.dataset.tab === tab));
+  document.querySelectorAll('.format-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+}
+
+// === SMILES ===
+function exportSmiles() {
+  if(!jsmeApp) return;
+  try {
+    const smi = jsmeApp.smiles();
+    document.getElementById('smilesInput').value = smi;
+    return smi;
+  } catch(e) {}
+}
+function importSmiles() {
+  if(!jsmeApp) return;
+  const s = document.getElementById('smilesInput').value.trim();
+  if(!s) return;
+  try {
+    jsmeApp.readMol(s);
+    document.getElementById('jsmeStatus').textContent = '✅ SMILES 已导入';
+  } catch(e) {
+    document.getElementById('jsmeStatus').textContent = '❌ 无效 SMILES';
+  }
+}
+
+// === Molfile (ChemDraw compatible) ===
+function exportMolfile() {
+  if(!jsmeApp) return;
+  try {
+    const mol = jsmeApp.mol();
+    document.getElementById('molfileInput').value = mol;
+    return mol;
+  } catch(e) {}
+}
+function importMolfile() {
+  if(!jsmeApp) return;
+  const mol = document.getElementById('molfileInput').value.trim();
+  if(!mol) return;
+  try {
+    jsmeApp.readMol(mol);
+    document.getElementById('jsmeStatus').textContent = '✅ Molfile 已导入 (ChemDraw 兼容)';
+  } catch(e) {
+    document.getElementById('jsmeStatus').textContent = '❌ 无效 Molfile 格式';
+  }
+}
+function downloadMolfile() {
+  const mol = exportMolfile();
+  if(!mol) return;
+  const blob = new Blob([mol], {type: 'chemical/x-mdl-molfile'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'structure.mol';
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// === Paste from ChemDraw ===
+async function pasteFromClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById('pasteInput').value = text;
+    document.getElementById('jsmeStatus').textContent = '📋 已从剪贴板读取';
+  } catch(e) {
+    document.getElementById('jsmeStatus').textContent = '❌ 无法读取剪贴板，请手动粘贴';
+  }
+}
+function importPasted() {
+  if(!jsmeApp) return;
+  let text = document.getElementById('pasteInput').value.trim();
+  if(!text) return;
+  // Try as SMILES first (simple, no newlines), then as Molfile
+  if(text.indexOf('\n') === -1 && text.length < 200) {
+    // Try SMILES
+    try {
+      jsmeApp.readMol(text);
+      document.getElementById('jsmeStatus').textContent = '✅ 已导入 (SMILES)';
+      document.getElementById('smilesInput').value = text;
+      return;
+    } catch(e) {}
+  }
+  // Try as Molfile
+  try {
+    jsmeApp.readMol(text);
+    document.getElementById('jsmeStatus').textContent = '✅ 已导入 (Molfile)';
+    document.getElementById('molfileInput').value = text;
+  } catch(e) {
+    document.getElementById('jsmeStatus').textContent = '❌ 无法识别粘贴内容';
+  }
+}
+
+// Presets
+function loadPreset(smi) {
+  if(!jsmeApp) return;
+  try {
+    jsmeApp.readMol(smi);
+    document.getElementById('smilesInput').value = smi;
+    document.getElementById('jsmeStatus').textContent = '✅ ' + smi;
+  } catch(e) {}
+}
+
+// === Communication with parent ===
+function getMoleculeData() {
+  if(!jsmeApp) return null;
+  try {
+    const smiles = jsmeApp.smiles();
+    const molfile = jsmeApp.mol();
+    return { smiles, molfile };
+  } catch(e) { return null; }
+}
+
+function sendConfirm() {
+  const data = getMoleculeData();
+  if(!data || !data.smiles) {
+    document.getElementById('jsmeStatus').textContent = '❌ 请先绘制分子结构';
+    return;
+  }
+  if(window.parent && window.parent !== window) {
+    window.parent.postMessage({
+      type: 'jsme-smiles',
+      smiles: data.smiles,
+      molfile: data.molfile
+    }, '*');
+  }
+  document.getElementById('jsmeStatus').textContent = '✅ 已确认: ' + data.smiles;
+}
+
+function sendCancel() {
+  if(window.parent && window.parent !== window) {
+    window.parent.postMessage({type: 'jsme-cancel'}, '*');
+  }
+}
+
+// Listen for parent messages
+window.addEventListener('message', function(e) {
+  if(!e.data) return;
+  if(e.data.type === 'jsme-init' && e.data.smiles && jsmeApp) {
+    document.getElementById('smilesInput').value = e.data.smiles;
+    if(e.data.molfile) document.getElementById('molfileInput').value = e.data.molfile;
+    setTimeout(() => {
+      try { jsmeApp.readMol(e.data.molfile || e.data.smiles); } catch(ex) {}
+    }, 500);
+  }
+  if(e.data.type === 'jsme-get-smiles') {
+    sendConfirm();
+  }
+});
+</script>
+</body>
+</html>
