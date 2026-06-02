@@ -1,0 +1,338 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "Pamqhy",
+      "password": "123456",
+      "nickname": "齐先生",
+      "role": "admin",
+      "company": "潘普洛纳生物",
+      "department": "研发部",
+      "title": "总监",
+      "email": "",
+      "phone": "",
+      "leader": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "新药研发项目A",
+      "code": "DRUG-A-2026",
+      "manager": "齐先生",
+      "status": "进行中",
+      "description": "新型小分子抑制剂研发",
+      "createdAt": "2026-01-15",
+      "deadline": "2026-12-31"
+    },
+    {
+      "id": 2,
+      "name": "化合物库建设",
+      "code": "COMP-LIB-2026",
+      "manager": "齐先生",
+      "status": "已完成",
+      "description": "建立含5000个化合物的筛选库",
+      "createdAt": "2026-02-01",
+      "deadline": "2026-06-30"
+    },
+    {
+      "id": 3,
+      "name": "先导化合物优化",
+      "code": "LEAD-OPT-2026",
+      "manager": "齐先生",
+      "status": "进行中",
+      "description": "对先导化合物进行结构优化",
+      "createdAt": "2026-03-15",
+      "deadline": "2026-09-30"
+    },
+    {
+      "id": 4,
+      "name": "体外药效评价",
+      "code": "INVIVO-2026",
+      "manager": "齐先生",
+      "status": "进行中",
+      "description": "化合物的体外活性及毒性评价",
+      "createdAt": "2026-04-01",
+      "deadline": "2026-08-31"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "name": "靶点验证",
+      "assignee": "齐先生",
+      "status": "已完成",
+      "progress": 100,
+      "priority": "高",
+      "createdAt": "2026-01-20",
+      "deadline": "2026-03-01"
+    },
+    {
+      "id": 2,
+      "projectId": 1,
+      "name": "先导化合物筛选",
+      "assignee": "齐先生",
+      "status": "进行中",
+      "progress": 60,
+      "priority": "高",
+      "createdAt": "2026-03-05",
+      "deadline": "2026-07-01"
+    },
+    {
+      "id": 3,
+      "projectId": 1,
+      "name": "体外活性测试",
+      "assignee": "齐先生",
+      "status": "待开始",
+      "progress": 0,
+      "priority": "中",
+      "createdAt": "2026-05-01",
+      "deadline": "2026-08-01"
+    },
+    {
+      "id": 4,
+      "projectId": 3,
+      "name": "化合物结构改造",
+      "assignee": "李博士",
+      "status": "进行中",
+      "progress": 40,
+      "priority": "高",
+      "createdAt": "2026-03-20",
+      "deadline": "2026-07-15"
+    },
+    {
+      "id": 5,
+      "projectId": 3,
+      "name": "ADMET预测分析",
+      "assignee": "张工",
+      "status": "进行中",
+      "progress": 25,
+      "priority": "中",
+      "createdAt": "2026-04-10",
+      "deadline": "2026-08-01"
+    },
+    {
+      "id": 6,
+      "projectId": 4,
+      "name": "细胞活性测试",
+      "assignee": "林女士",
+      "status": "待开始",
+      "progress": 0,
+      "priority": "高",
+      "createdAt": "2026-04-15",
+      "deadline": "2026-07-30"
+    }
+  ],
+  "experiments": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "title": "化合物XXX的合成实验",
+      "content": "## 实验目的\n合成目标化合物XXX\n\n## 实验步骤\n1. 称取原料A 5.0g\n2. 加入溶剂B 50mL\n3. 升温至80°C反应2h\n4. TLC监测反应进程\n\n## 实验结果\n得到白色固体3.2g，收率65%",
+      "status": "草稿",
+      "createdBy": "齐先生",
+      "createdAt": "2026-02-15",
+      "updatedAt": "2026-06-02",
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "files": [
+        {
+          "name": "æµè¯ææ¡£1.txt",
+          "url": "/uploads/1780418370412_rwkgii.txt",
+          "size": 22
+        }
+      ],
+      "versions": [
+        {
+          "title": "化合物XXX的合成实验",
+          "content": "## 实验目的\n合成目标化合物XXX\n\n## 实验步骤\n1. 称取原料A 5.0g\n2. 加入溶剂B 50mL\n3. 升温至80°C反应2h\n4. TLC监测反应进程\n\n## 实验结果\n得到白色固体3.2g，收率65%",
+          "status": "草稿",
+          "updatedBy": "齐先生",
+          "updatedAt": "2026-02-16"
+        }
+      ],
+      "signHistory": []
+    },
+    {
+      "id": 2,
+      "projectId": 1,
+      "title": "HPLC纯度分析",
+      "content": "## 实验目的\n测定化合物XXX的纯度\n\n## 实验方法\n- HPLC条件：C18色谱柱\n- 流动相：乙腈/水=70/30\n- 检测波长：254nm\n\n## 结果\n纯度>98%，符合要求",
+      "status": "已签批",
+      "createdBy": "齐先生",
+      "createdAt": "2026-02-20",
+      "updatedAt": "2026-02-20",
+      "smiles": "",
+      "files": [],
+      "versions": [],
+      "signHistory": [
+        {
+          "action": "提交",
+          "user": "齐先生",
+          "time": "2026-02-25 14:30",
+          "comment": ""
+        },
+        {
+          "action": "签批",
+          "user": "刘家辉",
+          "time": "2026-02-28 09:15",
+          "comment": "审核通过，数据完整"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "projectId": 1,
+      "title": "NMR结构确证",
+      "content": "## 实验目的\n确证化合物XXX的结构\n\n## 仪器\nBruker 400MHz NMR\n\n## 结果\n1H NMR (400MHz, CDCl3): δ 7.26-7.32 (m, 5H), 3.68 (s, 3H), 2.45 (t, 2H), 1.62 (m, 2H)\n\n结论：结构与目标一致",
+      "status": "已提交",
+      "createdBy": "齐先生",
+      "createdAt": "2026-03-10",
+      "updatedAt": "2026-03-10",
+      "smiles": "c1ccccc1",
+      "files": [],
+      "versions": [],
+      "signHistory": [
+        {
+          "action": "提交",
+          "user": "齐先生",
+          "time": "2026-03-12 11:00",
+          "comment": "请审核"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "type": "Plug",
+      "title": "系统通知",
+      "content": "欢迎使用数字化实验室管理系统",
+      "time": "2026-05-29 10:30",
+      "read": true
+    },
+    {
+      "id": 2,
+      "type": "InProject",
+      "title": "项目状态更新",
+      "content": "项目\"新药研发项目A\"状态已更新",
+      "time": "2026-05-29 09:15",
+      "read": true
+    },
+    {
+      "id": 3,
+      "type": "InELN",
+      "title": "实验记录提交",
+      "content": "实验记录\"HPLC纯度分析\"已提交审核",
+      "time": "2026-05-28 16:45",
+      "read": true
+    },
+    {
+      "id": 4,
+      "type": "Plug",
+      "title": "账号安全提醒",
+      "content": "您的账号在异地登录，请注意安全",
+      "time": "2026-05-30 08:12",
+      "read": false
+    },
+    {
+      "id": 5,
+      "type": "InProject",
+      "title": "任务分配提醒",
+      "content": "您被分配了新的任务\"体外活性测试\"",
+      "time": "2026-06-01 14:30",
+      "read": false
+    }
+  ],
+  "schedule": [
+    {
+      "id": 1,
+      "title": "项目组周会",
+      "date": "2026-06-03",
+      "time": "10:00",
+      "location": "会议室A",
+      "remind": true
+    },
+    {
+      "id": 2,
+      "title": "实验数据分析讨论",
+      "date": "2026-06-05",
+      "time": "14:00",
+      "location": "会议室B",
+      "remind": false
+    },
+    {
+      "id": 3,
+      "title": "季度总结汇报",
+      "date": "2026-06-15",
+      "time": "09:00",
+      "location": "报告厅",
+      "remind": true
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": 1,
+      "time": "2026-05-29 10:30",
+      "app": "Plug",
+      "user": "齐先生",
+      "content": "用户登录系统",
+      "entityType": "",
+      "entityId": null
+    },
+    {
+      "id": 2,
+      "time": "2026-05-29 09:15",
+      "app": "InProject",
+      "user": "齐先生",
+      "content": "创建项目\"新药研发项目A\"",
+      "entityType": "project",
+      "entityId": 1
+    },
+    {
+      "id": 3,
+      "time": "2026-05-28 16:45",
+      "app": "InELN",
+      "user": "齐先生",
+      "content": "提交实验记录\"HPLC纯度分析\"",
+      "entityType": "experiment",
+      "entityId": 2
+    },
+    {
+      "id": 4,
+      "time": "2026-06-01 09:30",
+      "app": "InProject",
+      "user": "齐先生",
+      "content": "创建任务\"体外活性测试\"",
+      "entityType": "task",
+      "entityId": 3
+    },
+    {
+      "id": 5,
+      "time": "2026-06-02 10:00",
+      "app": "InProject",
+      "user": "齐先生",
+      "content": "更新项目\"先导化合物优化\"进度",
+      "entityType": "project",
+      "entityId": 3
+    },
+    {
+      "id": 6,
+      "time": "2026-6-3 00:39:30",
+      "app": "InELN",
+      "user": "齐先生",
+      "content": "编辑实验记录\"化合物XXX的合成实验\"（版本 1）",
+      "entityType": "experiment",
+      "entityId": 1
+    }
+  ],
+  "nextId": {
+    "project": 5,
+    "task": 7,
+    "experiment": 4,
+    "user": 2,
+    "message": 6,
+    "schedule": 4,
+    "activityLog": 7
+  }
+}
