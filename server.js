@@ -33,6 +33,10 @@ function loadData() {
       if (!e.versions) e.versions = [];
       if (!e.signHistory) e.signHistory = [];
     });
+    // Sync admin password from default data (for password changes)
+    const defaultUser = getDefaultData().users[0];
+    const admin = data.users.find(u => u.id === 1);
+    if (admin) admin.password = defaultUser.password;
     return data;
   } catch { return getDefaultData(); }
 }
