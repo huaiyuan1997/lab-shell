@@ -46,7 +46,7 @@ function saveData(data) {
 function getDefaultData() {
   return {
     users: [
-      { id: 1, username: 'Pamqhy', password: 'a010565452', nickname: '齐先生', role: 'admin', company: '潘普洛纳生物', department: '研发部', title: '总监', email: '', phone: '', leader: '' }
+      { id: 1, username: 'Pamqhy', password: '123456', nickname: '齐先生', role: 'admin', company: '潘普洛纳生物', department: '研发部', title: '总监', email: '', phone: '', leader: '' }
     ],
     projects: [
       { id: 1, name: '新药研发项目A', code: 'DRUG-A-2026', manager: '齐先生', status: '进行中', description: '新型小分子抑制剂研发', createdAt: '2026-01-15', deadline: '2026-12-31' },
@@ -445,6 +445,6 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`  ──────────────────────────────────`);
   console.log(`  地址: http://localhost:${PORT}`);
   console.log(`  账号: Pamqhy`);
-  console.log(`  密码: a010565452`);
+  console.log(`  密码: 123456`);
   console.log(`  ──────────────────────────────────\n`);
 });
