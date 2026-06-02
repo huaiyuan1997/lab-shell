@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
-<title>数字化实验室_Plug</title>
+<title>数字化实验室</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{background:#f5f6fa;height:100vh;overflow:hidden}
@@ -163,7 +163,7 @@ tr:hover td{background:#f8faff}
     <div class="logo-text">
       <span style="font-size:28px;font-weight:bold">🧪</span>
       <span class="s-line"></span>
-      <span>欢迎来到Plug</span>
+      <span>数字化实验室</span>
     </div>
     <div class="lang-box" onclick="toggleLang(this)">
       <i class="global-ico"></i>
@@ -194,15 +194,14 @@ tr:hover td{background:#f8faff}
       </div>
       <div class="login-error" id="loginError"></div>
       <div class="login-btn" id="loginBtn" onclick="doLogin()">登 录</div>
-      <p class="ip-addr">127.0.0.1</p>
+      <p class="ip-addr">数字化实验室 v1.0</p>
     </div>
   </div>
 
   <!-- 页脚 -->
   <div class="login-footer">
     <div class="company">
-      Integle Digital Lab&nbsp;Shanghai Integle Informatics Sci-Tech  Co., Ltd.&nbsp;| 沪ICP备13029136号 |&nbsp;
-      <a href="http://www.integle.com" target="_blank" style="color:#999">上海鹰谷信息科技有限公司</a>提供技术支持
+      Digital Lab v1.0 | 数字化实验室管理系统
     </div>
   </div>
 </div>
@@ -252,14 +251,8 @@ tr:hover td{background:#f8faff}
       <div class="menu-item" data-page="todo" onclick="switchPage('todo',this)">
         <span class="icon">✅</span> 待办事项
       </div>
-      <div class="menu-group">我的团队</div>
-      <div class="menu-item" data-page="groups" onclick="switchPage('groups',this)">
-        <span class="icon">👥</span> 鹰群列表
-      </div>
-      <div class="menu-item" data-page="joingroup" onclick="switchPage('joingroup',this)">
-        <span class="icon">➕</span> 加入鹰群
-      </div>
       <div class="menu-group">帮助中心</div>
+
       <div class="menu-item" data-page="videos" onclick="switchPage('videos',this)">
         <span class="icon">🎬</span> 培训视频
       </div>
@@ -279,10 +272,15 @@ tr:hover td{background:#f8faff}
           <div class="stat-card"><div class="num green" id="statActiveProjects">0</div><div class="label">进行中项目</div></div>
           <div class="stat-card"><div class="num orange" id="statTasks">0</div><div class="label">任务总数</div></div>
           <div class="stat-card"><div class="num" id="statExperiments">0</div><div class="label">实验记录</div></div>
+          <div class="stat-card"><div class="num green" id="statSigned">0</div><div class="label">已签批</div></div>
         </div>
         <div class="card">
           <div class="card-title">最近项目</div>
           <table><thead><tr><th>项目名称</th><th>编号</th><th>状态</th><th>负责人</th><th>截止日期</th></tr></thead><tbody id="recentProjects"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="card-title">最近操作</div>
+          <table><thead><tr><th>时间</th><th>应用</th><th>操作人</th><th>内容</th></tr></thead><tbody id="recentLogs"></tbody></table>
         </div>
       </div>
 
@@ -343,20 +341,19 @@ tr:hover td{background:#f8faff}
           <div class="card-title">
             <span>消息中心</span>
             <div style="display:flex;gap:6px;align-items:center">
-              <button class="btn btn-sm btn-primary">全部标记已读</button>
+              <button class="btn btn-sm btn-primary" onclick="markAllRead()">全部标记已读</button>
               <button class="btn btn-sm btn-outline">历史消息</button>
               <button class="btn btn-sm btn-outline">未读消息</button>
             </div>
           </div>
-          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
-            <span class="badge badge-blue" style="cursor:pointer">全部</span>
-            <span class="badge badge-gray" style="cursor:pointer">Plug</span>
-            <span class="badge badge-gray" style="cursor:pointer">InELN</span>
-            <span class="badge badge-gray" style="cursor:pointer">InPMS</span>
-            <span class="badge badge-gray" style="cursor:pointer">InProject</span>
+          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap" id="msgFilters">
+            <span class="badge badge-blue msg-filter active" style="cursor:pointer" onclick="filterMessages(this,'all')" data-type="all">全部</span>
+            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'Plug')" data-type="Plug">Plug</span>
+            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'InELN')" data-type="InELN">InELN</span>
+            <span class="badge badge-gray msg-filter" style="cursor:pointer" onclick="filterMessages(this,'InProject')" data-type="InProject">InProject</span>
           </div>
-          <div style="margin-bottom:10px"><label><input type="checkbox"> 全选</label></div>
-          <div><div class="empty-state">暂无消息</div></div>
+          <div style="margin-bottom:10px"><span style="color:#888;font-size:13px" id="msgUnreadCount"></span></div>
+          <table><thead><tr><th style="width:30px"></th><th style="width:70px">来源</th><th>标题</th><th>内容</th><th style="width:140px">时间</th><th style="width:80px">操作</th></tr></thead><tbody id="messageList"></tbody></table>
         </div>
       </div>
 
@@ -365,13 +362,9 @@ tr:hover td{background:#f8faff}
         <div class="card">
           <div class="card-title">
             <span>我的日程</span>
-            <button class="btn btn-primary btn-sm">+ 新建日程</button>
+            <button class="btn btn-primary btn-sm" onclick="showScheduleForm()">+ 新建日程</button>
           </div>
-          <div style="display:flex;gap:10px;margin-bottom:15px">
-            <button class="btn btn-sm btn-primary">我的日程</button>
-            <button class="btn btn-sm btn-outline">周期性事务</button>
-          </div>
-          <div><div class="empty-state">暂无日程安排</div></div>
+          <div id="scheduleList"></div>
         </div>
       </div>
 
@@ -387,57 +380,16 @@ tr:hover td{background:#f8faff}
             </div>
           </div>
           <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
-            <span class="badge badge-blue" style="cursor:pointer">全部</span>
-            <span class="badge badge-gray" style="cursor:pointer">InELN</span>
-            <span class="badge badge-gray" style="cursor:pointer">InProject</span>
+            <span class="badge badge-blue log-filter active" style="cursor:pointer" onclick="filterActivityLogs(this,'all')" data-app="all">全部</span>
+            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'InELN')" data-app="InELN">InELN</span>
+            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'InProject')" data-app="InProject">InProject</span>
+            <span class="badge badge-gray log-filter" style="cursor:pointer" onclick="filterActivityLogs(this,'Plug')" data-app="Plug">Plug</span>
           </div>
-          <table><thead><tr><th>时间</th><th>应用</th><th>操作人</th><th>内容</th></tr></thead><tbody><tr><td>2026-05-29 10:30</td><td>Plug</td><td>齐先生</td><td>用户登录系统</td></tr><tr><td>2026-05-29 09:15</td><td>InProject</td><td>齐先生</td><td>创建项目</td></tr><tr><td>2026-05-28 16:45</td><td>InELN</td><td>齐先生</td><td>提交实验记录</td></tr></tbody></table>
+          <table><thead><tr><th>时间</th><th>应用</th><th>操作人</th><th>内容</th></tr></thead><tbody id="activityLogBody"></tbody></table>
         </div>
       </div>
 
-      <!-- ==== 鹰群列表 ==== -->
-      <div class="page" id="pageGroups">
-        <div class="card">
-          <div class="card-title">
-            <span>鹰群列表</span>
-            <div style="display:flex;gap:6px">
-              <button class="btn btn-primary btn-sm">+ 新建鹰群</button>
-              <button class="btn btn-outline btn-sm">加入鹰群</button>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
-            <span class="badge badge-blue" style="cursor:pointer">全部鹰群</span>
-            <span class="badge badge-gray" style="cursor:pointer">我是群主</span>
-            <span class="badge badge-gray" style="cursor:pointer">我加入的</span>
-          </div>
-          <table><thead><tr><th>鹰群名称</th><th>编号</th><th>类型</th><th>成员数</th><th>群主</th><th>管理员</th><th>操作</th></tr></thead><tbody><tr><td><strong>潘普洛纳</strong></td><td>3375</td><td><span class="badge badge-orange">部门</span></td><td>8</td><td>刘家辉</td><td>齐先生, 林女士</td><td><button class="btn btn-sm btn-outline">管理</button></td></tr><tr><td><strong>研发一组</strong></td><td>4521</td><td><span class="badge badge-blue">课题组</span></td><td>12</td><td>齐先生</td><td>张工, 李博士</td><td><button class="btn btn-sm btn-outline">管理</button></td></tr></tbody></table>
-        </div>
-      </div>
 
-      <!-- ==== 加入鹰群 ==== -->
-      <div class="page" id="pageJoingroup">
-        <div class="card">
-          <div class="card-title">搜索鹰群</div>
-          <div style="display:flex;gap:10px;margin-bottom:20px">
-            <input type="text" placeholder="输入鹰群名称或鹰群编号" style="flex:1;padding:10px 15px;border:1px solid #ddd;border-radius:4px;font-size:14px">
-            <button class="btn btn-primary">搜索</button>
-            <button class="btn btn-outline">重置</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">加入鹰群说明</div>
-          <div style="line-height:1.8;color:#555;font-size:14px">
-            <p><strong>鹰群简介</strong></p>
-            <p>鹰群是一个团队，可以大到一个企事业单位，也可以小到一个项目组或课题组。在鹰群中可以进行成员/权限管理、审批设置、项目管理和经费管理。</p><br>
-            <p><strong>如何加入其他鹰群？</strong></p>
-            <ol style="padding-left:20px">
-              <li>输入您想加入的鹰群名称或者鹰群编号，点击搜索</li>
-              <li>点击"加入鹰群"，等待群主同意</li>
-              <li>同意后即加入该鹰群</li>
-            </ol>
-          </div>
-        </div>
-      </div>
 
       <!-- ==== 培训视频 ==== -->
       <div class="page" id="pageVideos">
@@ -459,12 +411,20 @@ tr:hover td{background:#f8faff}
         <div class="card">
           <div class="card-title">
             <span id="expDetailTitle">实验详情</span>
-            <div>
-              <button class="btn btn-outline btn-sm" onclick="editExperiment()">✏ 编辑</button>
+            <div id="expDetailActions">
               <button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>
             </div>
           </div>
           <div id="expDetailContent" class="markdown-content"></div>
+        </div>
+        <div class="card" id="expApproveActions"></div>
+        <div class="card">
+          <div class="card-title" id="expVersionInfo"><span>版本历史</span></div>
+          <table><thead><tr><th>修改时间</th><th>修改人</th><th>标题</th><th>操作</th></tr></thead><tbody id="expVersionList"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="card-title">签批记录 <span style="color:#888;font-size:13px;font-weight:normal">（审计追踪）</span></div>
+          <table><thead><tr><th>时间</th><th>操作</th><th>操作人</th><th>备注</th></tr></thead><tbody id="expSignHistory"></tbody></table>
         </div>
       </div>
 
@@ -473,13 +433,14 @@ tr:hover td{background:#f8faff}
         <div class="card">
           <div class="card-title">基本资料</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
-            <div><div class="form-group"><label>用户名</label><div style="padding:8px 0;color:#333">Pamqhy</div></div></div>
-            <div><div class="form-group"><label>姓名</label><div style="padding:8px 0;color:#333">齐先生</div></div></div>
+            <div><div class="form-group"><label>用户名</label><div id="profileUsername" style="padding:8px 0;color:#333">-</div></div></div>
+            <div><div class="form-group"><label>姓名</label><div id="profileNicknameDisplay" style="padding:8px 0;color:#333">-</div></div></div>
             <div><div class="form-group"><label>所属部门</label><input type="text" id="profileDept" value="潘普洛纳"></div></div>
             <div><div class="form-group"><label>职务</label><input type="text" id="profileTitle" placeholder="请输入职务"></div></div>
             <div><div class="form-group"><label>邮箱地址</label><input type="email" id="profileEmail" placeholder="请输入邮箱"></div></div>
             <div><div class="form-group"><label>联系电话</label><input type="text" id="profilePhone" placeholder="请输入电话"></div></div>
-            <div><div class="form-group"><label>角色</label><div style="padding:8px 0;color:#333">普通人员、多部门管理成员</div></div></div>
+            <div><div class="form-group"><label>角色</label><div id="profileRoleDisplay" style="padding:8px 0;color:#333">-</div></div></div>
+            <div><div class="form-group"><label>所属公司</label><div id="profileCompanyDisplay" style="padding:8px 0;color:#333">-</div></div></div>
             <div><div class="form-group"><label>上级领导</label><input type="text" id="profileLeader" placeholder="请输入领导姓名"></div></div>
           </div>
           <button class="btn btn-primary" onclick="saveProfile()">保存修改</button>
@@ -570,6 +531,7 @@ async function doLogin() {
   document.getElementById('appPage').style.display='flex';
   document.getElementById('userName').textContent = data.data.user.nickname;
   document.getElementById('userAvatar').textContent = data.data.user.nickname.charAt(0);
+  setMessageCount();
   await loadDashboard();
 }
 
@@ -590,6 +552,9 @@ function switchPage(page, el) {
   if(page==='experiments') loadExperiments();
   if(page==='users') loadUsers();
   if(page==='profile') loadProfile();
+  if(page==='messages') loadMessages();
+  if(page==='schedule') loadSchedule();
+  if(page==='todo') loadActivityLogs();
 }
 
 // ============== 仪表盘 ==============
@@ -600,10 +565,16 @@ async function loadDashboard() {
   document.getElementById('statActiveProjects').textContent = d.activeProjects;
   document.getElementById('statTasks').textContent = d.taskCount;
   document.getElementById('statExperiments').textContent = d.experimentCount;
+  document.getElementById('statSigned').textContent = d.signedExperiments || 0;
   const projects = await API.get('/api/projects');
   if(!projects) return;
-  const tbody = document.getElementById('recentProjects');
-  tbody.innerHTML = projects.slice(0,5).map(p => `<tr><td><a href="javascript:void(0)" onclick="showProjectDetail(${p.id})" style="color:#1388ff;text-decoration:none">${esc(p.name)}</a></td><td>${esc(p.code||'-')}</td><td><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></td><td>${esc(p.manager)}</td><td>${esc(p.deadline||'-')}</td></tr>`).join('');
+  document.getElementById('recentProjects').innerHTML = projects.slice(0,5).map(p => `<tr><td><a href="javascript:void(0)" onclick="showProjectDetail(${p.id})" style="color:#1388ff;text-decoration:none">${esc(p.name)}</a></td><td>${esc(p.code||'-')}</td><td><span class="badge ${p.status==='进行中'?'badge-blue':p.status==='已完成'?'badge-green':'badge-gray'}">${esc(p.status)}</span></td><td>${esc(p.manager)}</td><td>${esc(p.deadline||'-')}</td></tr>`).join('');
+  // Also load recent activity for the todo section tab
+  const logs = await API.get('/api/activity-logs?limit=5') || [];
+  const recentLogs = document.getElementById('recentLogs');
+  if(recentLogs) {
+    recentLogs.innerHTML = logs.length ? logs.map(l => `<tr><td style="color:#999;font-size:12px">${l.time}</td><td><span class="badge badge-blue" style="font-size:11px">${esc(l.app)}</span></td><td>${esc(l.user)}</td><td>${esc(l.content)}</td></tr>`).join('') : '<tr><td colspan="4"><div class="empty-state">暂无操作记录</div></td></tr>';
+  }
 }
 
 // ============== 项目管理 ==============
@@ -783,33 +754,43 @@ function renderExperiments() {
   const list = state.experiments.filter(e => e.title.toLowerCase().includes(q));
   const projMap = {};
   state.projects.forEach(p => projMap[p.id] = p.name);
-  document.getElementById('expList').innerHTML = list.length ? list.map(e => `
-    <tr>
-      <td><a href="javascript:void(0)" onclick="showExpDetail(${e.id})" style="color:#1388ff;text-decoration:none;font-weight:500">${esc(e.title)}</a></td>
+  const badgeMap = {'草稿':'badge-gray','已提交':'badge-orange','已签批':'badge-green'};
+  document.getElementById('expList').innerHTML = list.length ? list.map(e => {
+    const locked = e.status === '已提交' || e.status === '已签批';
+    return `<tr>
+      <td><a href="javascript:void(0)" onclick="showExpDetail(${e.id})" style="color:#1388ff;text-decoration:none;font-weight:500">${esc(e.title)} ${locked?'🔒':''}</a></td>
       <td>${esc(projMap[e.projectId]||'-')}</td>
-      <td><span class="badge ${e.status==='已完成'?'badge-green':e.status==='进行中'?'badge-blue':'badge-gray'}">${esc(e.status)}</span></td>
+      <td><span class="badge ${badgeMap[e.status]||'badge-gray'}">${esc(e.status)}</span></td>
       <td>${esc(e.createdBy)}</td>
       <td>${esc(e.updatedAt||e.createdAt)}</td>
       <td><div class="btn-group">
         <button class="btn btn-sm btn-outline" onclick="showExpDetail(${e.id})">查看</button>
-        <button class="btn btn-sm btn-outline" onclick="editExperimentById(${e.id})">编辑</button>
-        <button class="btn btn-sm btn-danger" onclick="delExp(${e.id})">删除</button>
+        ${locked?'<span class="badge badge-gray">🔒 已锁定</span>':`<button class="btn btn-sm btn-outline" onclick="editExperimentById(${e.id})">编辑</button>`}
+        ${!locked?`<button class="btn btn-sm btn-danger" onclick="delExp(${e.id})">删除</button>`:''}
       </div></td>
-    </tr>`).join('') : '<tr><td colspan="6"><div class="empty-state">暂无实验记录</div></td></tr>';
+    </tr>`;
+  }).join('') : '<tr><td colspan="6"><div class="empty-state">暂无实验记录</div></td></tr>';
 }
 
 function showExpForm(data) {
   const edit = !!data;
+  const isLocked = data && (data.status === '已提交' || data.status === '已签批');
   document.getElementById('modalTitle').textContent = edit?'编辑实验记录':'新建实验记录';
   const projOpts = state.projects.map(p => `<option value="${p.id}" ${data?.projectId===p.id||(!data&&p.id===state.currentProjectId)?'selected':''}>${esc(p.name)}</option>`).join('');
+  let statusInfo = '';
+  if(isLocked) {
+    statusInfo = `<div style="background:#fde8e8;color:#e74c3c;padding:10px;border-radius:4px;margin-bottom:14px;font-size:13px">🔒 此实验记录已"${data.status}"，根据FDA数据完整性要求（ALCOA原则），内容不可修改</div>`;
+  }
   document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>标题 *</label><input id="f_eTitle" value="${esc(data?.title||'')}"></div>
-    <div class="form-group"><label>所属项目</label><select id="f_eProject">${projOpts}</select></div>
-    <div class="form-group"><label>实验内容 (Markdown格式)</label><textarea id="f_eContent" rows="12" style="font-family:monospace;font-size:13px">${esc(data?.content||'')}</textarea></div>
+    ${statusInfo}
+    <div class="form-group"><label>标题 *</label><input id="f_eTitle" value="${esc(data?.title||'')}" ${isLocked?'disabled':''}></div>
+    <div class="form-group"><label>所属项目</label><select id="f_eProject" ${isLocked?'disabled':''}>${projOpts}</select></div>
+    <div class="form-group"><label>实验内容 (Markdown格式)</label><textarea id="f_eContent" rows="12" style="font-family:monospace;font-size:13px" ${isLocked?'disabled':''}>${esc(data?.content||'')}</textarea></div>
+    ${data ? `<div class="form-group"><label>当前状态</label><span class="badge ${data.status==='已签批'?'badge-green':data.status==='已提交'?'badge-orange':'badge-gray'}">${esc(data.status)}</span></div>` : ''}
   `;
   document.getElementById('modalActions').innerHTML = `
     <button class="btn btn-outline" onclick="closeModal()">取消</button>
-    <button class="btn btn-primary" onclick="${edit?`updateExp(${data.id})`:'createExp()'}">${edit?'保存':'创建'}</button>
+    ${!isLocked ? `<button class="btn btn-primary" onclick="${edit?`updateExp(${data.id})`:'createExp()'}">${edit?'保存':'创建'}</button>` : ''}
   `;
   document.getElementById('modalOverlay').classList.add('show');
 }
@@ -835,20 +816,117 @@ async function updateExp(id) {
 }
 
 async function delExp(id) {
+  const e = state.experiments.find(x => x.id === id);
+  if(e && (e.status === '已提交' || e.status === '已签批')) {
+    alert('已提交或已签批的实验记录不可删除（FDA数据完整性要求）');
+    return;
+  }
   if(!confirm('确定删除该实验记录？')) return;
-  await API.del(`/api/experiments/${id}`);
+  const res = await API.del(`/api/experiments/${id}`);
+  if(res && res.error){ alert(res.error); return; }
   loadExperiments();
 }
 
-// ============== 实验详情 ==============
+// ============== 实验详情（含FDA合规功能） ==============
+const STATUS_MAP = {
+  '草稿': 'badge-gray',
+  '已提交': 'badge-orange',
+  '已签批': 'badge-green'
+};
+
 async function showExpDetail(id) {
   state.currentExpId = id;
   switchPage('expDetail', document.querySelector('.menu-item[data-page="experiments"]'));
   const e = await API.get(`/api/experiments/${id}`);
   if(!e) return;
-  document.getElementById('expDetailTitle').textContent = e.title;
-  const content = e.content || '(无内容)';
-  document.getElementById('expDetailContent').innerHTML = renderMarkdown(content);
+  const isLocked = e.status === '已提交' || e.status === '已签批';
+  document.getElementById('expDetailTitle').innerHTML = `${esc(e.title)} <span class="badge ${STATUS_MAP[e.status]||'badge-gray'}">${e.status}</span>`;
+  
+  // 内容
+  document.getElementById('expDetailContent').innerHTML = renderMarkdown(e.content || '(无内容)');
+  
+  // 版本历史
+  const verData = await API.get(`/api/experiments/${id}/versions`);
+  const verCount = verData?.versions?.length || 0;
+  document.getElementById('expVersionInfo').innerHTML = `
+    <span>版本历史</span>
+    <span style="color:#888;font-size:13px">共 ${verCount} 次修改记录</span>
+  `;
+  const verBody = document.getElementById('expVersionList');
+  if(verCount > 0) {
+    const vers = [...verData.versions].reverse();
+    verBody.innerHTML = vers.map(v => `
+      <tr>
+        <td style="color:#888;font-size:12px">${esc(v.updatedAt)}</td>
+        <td>${esc(v.updatedBy)}</td>
+        <td>${esc(v.title)}</td>
+        <td><button class="btn btn-sm btn-outline" onclick="alert(${JSON.stringify(v.content||'(内容已归档)')})">查看</button></td>
+      </tr>
+    `).join('');
+  } else {
+    verBody.innerHTML = '<tr><td colspan="4"><div class="empty-state">无历史版本</div></td></tr>';
+  }
+  
+  // 签批历史
+  const signBody = document.getElementById('expSignHistory');
+  if(e.signHistory && e.signHistory.length > 0) {
+    signBody.innerHTML = e.signHistory.map(s => `
+      <tr>
+        <td style="color:#888;font-size:12px">${esc(s.time)}</td>
+        <td><span class="badge ${s.action==='签批'?'badge-green':'badge-orange'}">${esc(s.action)}</span></td>
+        <td>${esc(s.user)}</td>
+        <td>${esc(s.comment||'-')}</td>
+      </tr>
+    `).join('');
+  } else {
+    signBody.innerHTML = '<tr><td colspan="4"><div class="empty-state">暂无签批记录</div></td></tr>';
+  }
+  
+  // 操作按钮
+  const expActions = document.getElementById('expDetailActions');
+  if(isLocked) {
+    expActions.innerHTML = `
+      <span style="color:#e74c3c;font-size:13px;margin-right:10px">🔒 已锁定（${e.status}）</span>
+      <button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>
+    `;
+  } else {
+    expActions.innerHTML = `
+      <button class="btn btn-sm btn-outline" onclick="editExperiment()">✏ 编辑</button>
+      ${e.status==='草稿'?`<button class="btn btn-sm btn-primary" onclick="submitExperiment(${id})">📤 提交审核</button>`:''}
+      <button class="btn btn-outline" onclick="showExperimentsPage()">← 返回列表</button>
+    `;
+  }
+  
+  // 如果是已提交状态，显示签批按钮
+  const expApproveActions = document.getElementById('expApproveActions');
+  if(e.status === '已提交') {
+    expApproveActions.innerHTML = `
+      <div class="card-title">签批操作</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input id="approveComment" placeholder="签批意见（可选）" style="flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:4px;font-size:13px">
+        <button class="btn btn-success" onclick="approveExperiment(${id})">✅ 签批通过</button>
+      </div>
+    `;
+  } else {
+    expApproveActions.innerHTML = '';
+  }
+}
+
+async function submitExperiment(id) {
+  if(!confirm('提交后将进入审核流程，是否确认提交？')) return;
+  const res = await API.post(`/api/experiments/${id}/submit`, {});
+  if(res.error){ alert(res.error); return; }
+  await loadExperiments();
+  showExpDetail(id);
+}
+
+async function approveExperiment(id) {
+  if(!confirm('签批后实验记录将永久锁定（FDA数据完整性要求），不可再修改。确认签批？')) return;
+  const comment = document.getElementById('approveComment')?.value || '';
+  const res = await API.post(`/api/experiments/${id}/approve`, {comment});
+  if(res.error){ alert(res.error); return; }
+  await loadExperiments();
+  showExpDetail(id);
 }
 
 function editExperiment() {
@@ -878,20 +956,171 @@ function renderMarkdown(text) {
     .replace(/<\/li><\/p>/g, '</li>');
 }
 
+// ============== 消息中心 ==============
+async function loadMessages() {
+  const type = document.querySelector('#pageMessages .msg-filter.active')?.dataset?.type || 'all';
+  const msgs = await API.get('/api/messages?type='+type) || [];
+  const tbody = document.getElementById('messageList');
+  tbody.innerHTML = msgs.length ? msgs.map(m => `
+    <tr style="${m.read?'':'font-weight:600;background:#f8faff'}">
+      <td><input type="checkbox" class="msg-check" value="${m.id}"></td>
+      <td><span class="badge ${m.type==='Plug'?'badge-blue':m.type==='InProject'?'badge-orange':'badge-green'}">${m.type}</span></td>
+      <td>${esc(m.title)}</td>
+      <td>${esc(m.content)}</td>
+      <td style="color:#999;font-size:12px">${m.time}</td>
+      <td><button class="btn btn-sm btn-outline" onclick="markMsgRead(${m.id})">${m.read?'已读':'标为已读'}</button></td>
+    </tr>`).join('') : '<tr><td colspan="6"><div class="empty-state" style="padding:20px">暂无消息</div></td></tr>';
+  // Count unread
+  const unread = msgs.filter(m => !m.read).length;
+  document.getElementById('msgUnreadCount').textContent = unread ? `(${unread}条未读)` : '';
+}
+
+function filterMessages(el, type) {
+  document.querySelectorAll('#pageMessages .msg-filter').forEach(f => f.className='badge badge-gray');
+  el.className='badge badge-blue';
+  el.dataset.type = type;
+  loadMessages();
+}
+
+async function markMsgRead(id) {
+  await API.post('/api/messages/read', {id});
+  loadMessages();
+}
+
+async function markAllRead() {
+  await API.post('/api/messages/read-all', {});
+  setMessageCount();
+  loadMessages();
+}
+
+async function setMessageCount() {
+  const msgs = await API.get('/api/messages?type=all') || [];
+  const unread = msgs.filter(m => !m.read).length;
+  if(unread > 0) {
+    let badge = document.getElementById('msgMenuBadge');
+    if(!badge) {
+      const menuItem = document.querySelector('.menu-item[data-page="messages"]');
+      badge = document.createElement('span');
+      badge.id='msgMenuBadge';
+      badge.style.cssText = 'background:#e74c3c;color:#fff;border-radius:10px;padding:1px 6px;font-size:11px;margin-left:auto';
+      menuItem.appendChild(badge);
+    }
+    badge.textContent = unread;
+  } else {
+    const badge = document.getElementById('msgMenuBadge');
+    if(badge) badge.remove();
+  }
+}
+
+// ============== 日程管理 ==============
+async function loadSchedule() {
+  const items = await API.get('/api/schedule') || [];
+  const container = document.getElementById('scheduleList');
+  container.innerHTML = items.length ? items.map(s => `
+    <div class="stat-card" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <div>
+        <div style="font-weight:600;font-size:14px">${esc(s.title)}</div>
+        <div style="color:#888;font-size:13px;margin-top:4px">
+          📅 ${s.date} ${s.time ? '⏰ '+s.time : ''} ${s.location ? '📍 '+esc(s.location) : ''}
+        </div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="delSchedule(${s.id})">删除</button>
+    </div>
+  `).join('') : '<div class="empty-state" style="padding:30px">暂无日程安排</div>';
+}
+
+function showScheduleForm() {
+  document.getElementById('modalTitle').textContent = '新建日程';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>日程标题 *</label><input id="f_sTitle"></div>
+    <div class="form-row">
+      <div class="form-group"><label>日期 *</label><input id="f_sDate" type="date" value="${new Date().toISOString().split('T')[0]}"></div>
+      <div class="form-group"><label>时间</label><input id="f_sTime" type="time"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>地点</label><input id="f_sLocation" placeholder="会议室/地点"></div>
+      <div class="form-group"><label>提醒</label><label><input id="f_sRemind" type="checkbox" checked> 开启提醒</label></div>
+    </div>
+  `;
+  document.getElementById('modalActions').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModal()">取消</button>
+    <button class="btn btn-primary" onclick="createSchedule()">创建</button>
+  `;
+  openModal();
+}
+
+async function createSchedule() {
+  const title = document.getElementById('f_sTitle').value.trim();
+  const date = document.getElementById('f_sDate').value;
+  if(!title||!date){ alert('标题和日期不能为空'); return; }
+  await API.post('/api/schedule',{title,date,time:document.getElementById('f_sTime').value,location:document.getElementById('f_sLocation').value,remind:document.getElementById('f_sRemind').checked});
+  closeModal(); loadSchedule();
+}
+
+async function delSchedule(id) {
+  if(!confirm('确定删除该日程？')) return;
+  await API.del('/api/schedule/'+id);
+  loadSchedule();
+}
+
+// ============== 活动日志 ==============
+async function loadActivityLogs() {
+  const app = document.querySelector('#pageTodo .log-filter.active')?.dataset?.app || 'all';
+  const logs = await API.get('/api/activity-logs?app='+app+'&limit=50') || [];
+  const tbody = document.getElementById('activityLogBody');
+  tbody.innerHTML = logs.length ? logs.map(l => `
+    <tr>
+      <td style="color:#999;font-size:12px">${l.time}</td>
+      <td><span class="badge ${l.app==='Plug'?'badge-blue':l.app==='InProject'?'badge-orange':'badge-green'}">${esc(l.app)}</span></td>
+      <td>${esc(l.user)}</td>
+      <td>${esc(l.content)}</td>
+    </tr>
+  `).join('') : '<tr><td colspan="4"><div class="empty-state">暂无操作日志</div></td></tr>';
+}
+
+function filterActivityLogs(el, app) {
+  document.querySelectorAll('#pageTodo .log-filter').forEach(f => f.className='badge badge-gray');
+  el.className='badge badge-blue';
+  el.dataset.app = app;
+  loadActivityLogs();
+}
+
 // ============== 个人信息 ==============
 function loadProfile() {
-  document.getElementById('profileUsername').value = state.user.username;
-  document.getElementById('profileNickname').value = state.user.nickname;
-  document.getElementById('profileRole').value = state.user.role;
+  if(!state.user) return;
+  document.getElementById('profileUsername').textContent = state.user.username;
+  document.getElementById('profileNicknameDisplay').textContent = state.user.nickname;
+  document.getElementById('profileCompanyDisplay').textContent = state.user.company||'-';
+  document.getElementById('profileRoleDisplay').textContent = state.user.role==='admin'?'管理员':'普通用户';
+  document.getElementById('profileDept').value = state.user.department||'';
+  document.getElementById('profileTitle').value = state.user.title||'';
+  document.getElementById('profileEmail').value = state.user.email||'';
+  document.getElementById('profilePhone').value = state.user.phone||'';
+  document.getElementById('profileLeader').value = state.user.leader||'';
 }
 
 async function saveProfile() {
   const nickname = document.getElementById('profileNickname').value.trim();
-  if(!nickname){ alert('昵称不能为空'); return; }
-  // Update locally
-  state.user.nickname = nickname;
-  document.getElementById('userName').textContent = nickname;
-  document.getElementById('userAvatar').textContent = nickname.charAt(0);
+  const data = {
+    nickname: nickname || document.getElementById('profileNicknameDisplay').textContent,
+    department: document.getElementById('profileDept').value,
+    title: document.getElementById('profileTitle').value,
+    email: document.getElementById('profileEmail').value,
+    phone: document.getElementById('profilePhone').value,
+    leader: document.getElementById('profileLeader').value
+  };
+  const res = await API.put('/api/profile', data);
+  if(!res || res.error){ alert('保存失败'); return; }
+  // Update local
+  state.user.nickname = data.nickname;
+  state.user.department = data.department;
+  state.user.title = data.title;
+  document.getElementById('userName').textContent = data.nickname;
+  document.getElementById('userAvatar').textContent = data.nickname.charAt(0);
+  document.getElementById('profileNicknameDisplay').textContent = data.nickname;
+  document.getElementById('profileCompanyDisplay').textContent = state.user.company||'-';
+  setMessageCount();
+  loadMessages();
   alert('保存成功');
 }
 
@@ -929,6 +1158,8 @@ async function addUser() {
 // ============== UI工具 ==============
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+function openModal(){ document.getElementById('modalOverlay').classList.add('show'); }
+
 
 // 点击遮罩关闭弹窗
 document.getElementById('modalOverlay').addEventListener('click', function(e) {

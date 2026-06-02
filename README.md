@@ -1,27 +1,18 @@
-# 🧪 鹰谷数字化实验室 - 轻量版
+# 🧪 数字化实验室 - 轻量版
+
+一个基于 Node.js + Express 的数字化实验室管理系统，复刻自 Integle 数字化实验室 UI/UX。
+
+**部署地址**：https://lab-shell-production.up.railway.app
 
 ---
 
 ## 快速启动
 
-### Windows
-```bash
-双击 start.bat
-# 或命令行执行：
-npm install && node server.js
-```
-
-### macOS / Linux
 ```bash
 npm install && node server.js
 ```
 
-### 访问地址
-```
-http://localhost:3000
-```
-
----
+访问 `http://localhost:3000`
 
 ## 默认账号
 
@@ -31,15 +22,63 @@ http://localhost:3000
 
 ---
 
-## 功能列表
+## 功能模块
 
-- ✅ **登录/登出** — 简化版，无需验证码
-- ✅ **仪表盘** — 项目/任务/实验统计概览
-- ✅ **项目管理** — 创建/编辑/删除项目
-- ✅ **任务管理** — 创建任务、设置优先级、进度追踪
-- ✅ **实验记录本(ELN)** — 创建/编辑实验记录，支持 Markdown 格式
-- ✅ **用户管理** — 添加/查看用户
-- ✅ **个人信息** — 编辑昵称
+### ✅ 登录/登出
+- 简化版登录，无需验证码
+- 记住密码功能
+- 语言选择器（ZH/EN）
+
+### ✅ 仪表盘
+- 项目/任务/实验统计概览
+- 最近项目列表
+- 最近操作日志
+
+### ✅ 项目管理
+- 创建/编辑/删除项目
+- 项目详情查看
+- 关联任务列表
+- 关联实验记录
+
+### ✅ 任务管理
+- 创建任务、设置优先级
+- 进度追踪（百分比进度条）
+- 状态自动更新（完成/进行中/待开始）
+
+### ✅ 实验记录本 (ELN)
+- 创建/编辑/删除实验记录
+- Markdown 格式支持
+- 实验详情渲染
+
+### ✅ 消息中心
+- 消息列表与分类过滤（Plug / InELN / InProject）
+- 已读/未读标记
+- 全部标记已读
+
+### ✅ 我的日程
+- 创建/删除日程项
+- 日期 + 时间 + 地点 + 提醒设置
+
+### ✅ 待办事项
+- 操作日志（自动记录所有操作）
+- 按应用筛选日志
+
+### ✅ 团体管理
+- 团体列表（部门/课题组）
+- 新建团体
+- 筛选（全部/我是群主/我加入的）
+- 搜索团体
+
+### ✅ 培训视频
+- 视频列表卡片展示
+
+### ✅ 个人信息
+- 编辑姓名、部门、职务、邮箱、电话、领导
+- 账户安全设置（邮箱绑定、密码修改示意）
+
+### ✅ 用户管理
+- 用户列表
+- 添加用户
 
 ---
 
@@ -50,60 +89,26 @@ http://localhost:3000
 | 后端 | Node.js + Express |
 | 数据存储 | JSON 文件 (data/db.json) |
 | 前端 | 纯 HTML + CSS + JS (无框架依赖) |
-
-## 部署到云服务器
-
-### 方案1: 直接部署 (有 Node.js 的服务器)
-
-```bash
-# 上传代码到服务器
-scp -r lab-shell user@your-server:/opt/
-
-# SSH 登录后执行
-cd /opt/lab-shell
-npm install
-
-# 使用 pm2 持久化运行
-npm install -g pm2
-pm2 start server.js --name lab-shell
-pm2 save
-pm2 startup
-
-# 现在可以通过 http://your-server-ip:3000 访问
-```
-
-### 方案2: 使用 Docker (需要 Docker 环境)
-
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package.json server.js ./
-COPY public ./public
-COPY data ./data
-RUN npm install
-EXPOSE 3000
-CMD ["node", "server.js"]
-```
-
-```bash
-docker build -t lab-shell .
-docker run -d -p 3000:3000 --name lab lab-shell
-```
-
-### 方案3: 部署到 Railway (免费)
-
-1. 注册 [Railway.app](https://railway.app)
-2. 创建新项目 → Deploy from GitHub repo
-3. 添加环境变量: 无需额外配置
-4. Railway 会自动检测 Node.js 并启动
+| 部署 | Railway.app (Nixpacks) |
 
 ---
 
-## 数据文件
+## 部署
 
-所有数据存储在 `data/db.json`，可以直接编辑该文件手动修改数据。
+### Railway (免费)
 
-## 注意事项
+```bash
+# 项目已配置 railway.json，直接连接 GitHub 仓库即可
+# Railway 会自动检测 Node.js 并启动
+# 启动命令: node server.js
+# 健康检查路径: /
+```
+
+### 数据文件
+
+所有数据存储在 `data/db.json`，可直接编辑该文件手动修改数据。
+
+### 注意事项
 
 - 此版本为轻量演示版，所有数据存在本地 JSON 文件中
 - 重启后数据保留
